@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Source_Serif_4 } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 
 const inter = Inter({
@@ -9,22 +9,15 @@ const inter = Inter({
   display: 'swap',
 })
 
-const sourceSerif = Source_Serif_4({
-  subsets: ['latin'],
-  variable: '--font-source-serif',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
-  title: 'Portfolio Website',
+  title: 'Hauke Werner',
   description:
     'Portfolio von Hauke Werner. BWL-Student an der Universität Bayreuth mit Fokus auf Prozessanalyse, Prozessautomatisierung und technische Umsetzung.',
-  generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#eef5f4',
+  themeColor: '#f5f5f7',
 }
 
 export default function RootLayout({
@@ -35,9 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`light ${inter.variable} ${sourceSerif.variable}`}
+      className={`light ${inter.variable}`}
     >
-      <body className="min-h-screen font-sans antialiased">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {children}
 
         {process.env.NODE_ENV === 'production' && <Analytics />}

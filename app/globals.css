@@ -54,62 +54,70 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), -apple-system, ui-sans-serif, system-ui, sans-serif;
+
+  --color-link: var(--link);
+  --color-heading-muted: var(--heading-muted);
+  --shadow-card: var(--card-shadow);
 }
 
+/*
+  FARBEN – hier zentral anpassen.
+  Hellgrau als Hintergrund, weiße Karten, Blau als einziger Akzent.
+*/
 :root {
   color-scheme: light;
 
-  --background: #f9f6f0;
-  --foreground: #292724;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
 
-  --section-alt: #eee7de;
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
 
-  --card: #fcfaf6;
-  --card-foreground: #292724;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
 
-  --popover: #fcfaf6;
-  --popover-foreground: #292724;
+  --primary: #0071e3;
+  --primary-foreground: #ffffff;
 
-  --primary: #9a6548;
-  --primary-foreground: #fffaf5;
+  --secondary: #e8e8ed;
+  --secondary-foreground: #1d1d1f;
 
-  --secondary: #eee8df;
-  --secondary-foreground: #36322e;
+  --muted: #f4f4f5;
+  --muted-foreground: #6e6e73;
 
-  --muted: #eee9e2;
-  --muted-foreground: #716b64;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
 
-  --accent: #e7ddd2;
-  --accent-foreground: #463c34;
+  --destructive: #dc2626;
 
-  --destructive: #b7473e;
+  --border: #d2d2d7;
+  --input: #e4e4e7;
+  --ring: #0071e3;
 
-  --border: #d9d1c7;
-  --input: #d9d1c7;
+  /* Akzent für Textlinks („Mehr erfahren ›“) */
+  --link: #0066cc;
+  /* Grauer Teil zweifarbiger Überschriften */
+  --heading-muted: #86868b;
+  /* Weicher Kartenschatten */
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
 
-  --ring: #9a6548;
-
-  --chart-1: #9a6548;
-  --chart-2: #b27c5d;
-  --chart-3: #765544;
-  --chart-4: #c39a7c;
-  --chart-5: #5d4a3f;
+  --chart-1: #18181b;
+  --chart-2: #3f3f46;
+  --chart-3: #71717a;
+  --chart-4: #a1a1aa;
+  --chart-5: #d4d4d8;
 
   --radius: 0.5rem;
 
-  --sidebar: #f4f0e9;
-  --sidebar-foreground: #292724;
-
-  --sidebar-primary: #9a6548;
-  --sidebar-primary-foreground: #fffaf5;
-
-  --sidebar-accent: #e7ddd2;
-  --sidebar-accent-foreground: #463c34;
-
-  --sidebar-border: #ddd6cc;
-  --sidebar-ring: #9a6548;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #09090b;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #a1a1aa;
 }
 
 @layer base {
@@ -118,79 +126,210 @@
   }
 
   html {
-    min-height: 100%;
     background-color: var(--background);
   }
 
   body {
-    @apply text-foreground;
-
-    min-height: 100vh;
-
-    background-color: var(--background);
-
-    background-image:
-      linear-gradient(
-        rgba(248, 245, 239, 0.40),
-        rgba(248, 245, 239, 0.40)
-      ),
-      url('/papiertextur.jpg');
-
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
-    background-attachment: fixed;
+    @apply bg-background text-foreground;
   }
 }
 
-/* PAPIERTEXTUR + SECTION-TRENNUNG */
-
-.section-light,
-.section-alt {
-  position: relative;
-  isolation: isolate;
-}
-
+/* Abschnitts-Hintergründe: hell = weiß, alt = sehr helles Grau */
 .section-light {
-  background-color: rgba(250, 248, 244, 0.68);
-
-  background-image:
-    radial-gradient(
-      ellipse at 15% 20%,
-      rgba(154, 101, 72, 0.025),
-      transparent 36rem
-    ),
-    radial-gradient(
-      ellipse at 85% 75%,
-      rgba(120, 90, 65, 0.018),
-      transparent 42rem
-    );
+  background-color: var(--background);
 }
 
 .section-alt {
-  background-color: rgba(233, 225, 215, 0.69);
-
-  background-image:
-    linear-gradient(
-      rgba(154, 101, 72, 0.018),
-      rgba(154, 101, 72, 0.018)
-    ),
-    radial-gradient(
-      ellipse at 82% 20%,
-      rgba(154, 101, 72, 0.04),
-      transparent 36rem
-    ),
-    radial-gradient(
-      ellipse at 18% 80%,
-      rgba(120, 90, 65, 0.03),
-      transparent 42rem
-    );
+  background-color: var(--background);
 }
 
-.section-light > *,
-.section-alt > * {
-  position: relative;
-  z-index: 1;
+
+/* ANIMATIONEN für die Design-Entwürfe */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes intro-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.intro-up {
+  animation: intro-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes gradient-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+.gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #1d1d1f 0%,
+    #1d1d1f 30%,
+    #0071e3 45%,
+    #6e56cf 55%,
+    #1d1d1f 70%,
+    #1d1d1f 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 7s linear infinite;
+}
+
+
+/* Dezenter Schimmer: schmale, blasse Lichtkante in Blau/Türkis, langsam */
+.gradient-text-soft {
+  background-image: linear-gradient(
+    100deg,
+    #1d1d1f 0%,
+    #1d1d1f 38%,
+    #3d6fb0 47%,
+    #3f8f9c 53%,
+    #1d1d1f 62%,
+    #1d1d1f 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 12s linear infinite;
+}
+
+
+/* Sehr dezenter Schimmer: kaum sichtbare, graublaue Lichtkante, sehr langsam */
+.gradient-text-subtle {
+  background-image: linear-gradient(
+    100deg,
+    #1d1d1f 0%,
+    #1d1d1f 42%,
+    #4b6a8f 50%,
+    #1d1d1f 58%,
+    #1d1d1f 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 16s linear infinite;
+}
+
+
+/* INTRO-VARIANTEN für den Namen (Entwurf 6) */
+
+/* A: Buchstaben blenden einmalig nacheinander weich ein */
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.letter-in {
+  display: inline-block;
+  animation: letter-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* B: feine blaue Linie zeichnet sich einmalig unter dem Namen */
+@keyframes line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.line-draw {
+  transform-origin: left center;
+  animation: line-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+}
+
+/* C: kleiner pulsierender Punkt (z. B. „verfügbar“) */
+@keyframes soft-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 113, 227, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 113, 227, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 113, 227, 0);
+  }
+}
+
+.soft-pulse {
+  animation: soft-pulse 2.4s ease-out infinite;
+}
+
+/* Karussell: Scrollleiste ausblenden */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(6%, -8%) scale(1.08);
+  }
+  66% {
+    transform: translate(-6%, 6%) scale(0.95);
+  }
+}
+
+.blob {
+  animation: blob-drift 18s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marquee 32s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

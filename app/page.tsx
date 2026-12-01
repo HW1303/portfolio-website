@@ -1,289 +1,211 @@
-import Link from 'next/link'
 import Image from 'next/image'
-import { Download, Mail, Phone } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowUpRight, ChevronDown, Download } from 'lucide-react'
+import { Reveal } from '@/components/entwuerfe/reveal'
+import { Carousel } from '@/components/entwuerfe/carousel'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { ProjectCard } from '@/components/project-card'
 import { projects } from '@/lib/projects'
+import {
+  arbeitsbereiche,
+  arbeitsbereicheHeading,
+  hero,
+  projekteHeading,
+  ueberMich,
+  ueberMichHeading,
+  verfuegbarkeit,
+} from '@/lib/content'
 
-const unterstuetzung = [
-  {
-    nummer: '01',
-    titel: 'Prozesse analysieren & modellieren',
-    text: 'Abläufe nachvollziehen, Zusammenhänge erkennen und Prozesse strukturiert dokumentieren.',
-    tags: ['Prozessanalyse', 'BPMN'],
-  },
-  {
-    nummer: '02',
-    titel: 'Mit Daten & Software arbeiten',
-    text: 'Daten strukturiert verarbeiten und mich in bestehende Softwaretools, Systeme und Schnittstellen einarbeiten.',
-    tags: ['Daten', 'Softwaretools', 'SQL'],
-  },
-  {
-    nummer: '03',
-    titel: 'Digitale Lösungen umsetzen',
-    text: 'Technische Lösungen und Workflows entwickeln, testen und schrittweise verbessern.',
-    tags: ['n8n', 'Python', 'APIs'],
-  },
-  {
-    nummer: '04',
-    titel: 'Im Tagesgeschäft mit anpacken',
-    text: 'Daten pflegen, Ergebnisse prüfen, Aufgaben dokumentieren und Teams zuverlässig im operativen Alltag unterstützen.',
-    tags: ['Datenpflege', 'Operative Unterstützung'],
-  },
-]
+// STARTSEITE (aus Entwurf 7 übernommen)
+// Texte stehen in lib/content.ts, Projekte in lib/projects.ts.
+
+const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-10'
+const screen = 'flex min-h-[calc(100svh-56px)] scroll-mt-14 flex-col justify-center py-20'
+const karte = 'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
+const grauVerlauf = {
+  background: 'linear-gradient(to bottom, #ffffff 0%, #f5f5f7 18%, #f5f5f7 82%, #ffffff 100%)',
+}
+/** Einheitliches Blau für alle Projektkarten */
+const projektBlau = '#d6e6fb'
+
+/** Einzeilige Abschnittsüberschrift (bricht nur auf schmalen Bildschirmen um) */
+function Heading({ title, muted }: { title: string; muted: string }) {
+  return (
+    <h2 className="text-[clamp(22px,2.2vw,28px)] leading-tight font-bold tracking-[-0.02em]">
+      {title} <span className="text-[#86868b]">{muted}</span>
+    </h2>
+  )
+}
 
 export default function HomePage() {
+
   return (
-    <>
+    <div className="relative bg-white text-[#1d1d1f]">
       <SiteHeader />
 
-      <main className="w-full overflow-x-hidden">
+      <main id="top" className="overflow-x-hidden">
         {/* Hero */}
-        <section className="section-light flex min-h-[calc(100svh-56px)] items-center sm:min-h-[calc(100svh-64px)] 2xl:min-h-[calc(100svh-72px)]">
-          <div className="mx-auto w-full max-w-[1400px] px-5 py-16 text-center sm:px-6 sm:py-20 lg:px-10 2xl:max-w-[1600px] 2xl:px-12">
-            <p className="mx-auto max-w-4xl text-xs font-medium leading-5 tracking-wide text-primary sm:text-sm md:text-base 2xl:text-lg">
-              BWL-Student · Universität Bayreuth · Digitalisierung & Business IT
-            </p>
-
-            <h1 className="mx-auto mt-4 max-w-5xl font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:mt-5 sm:text-5xl md:text-6xl lg:text-7xl 2xl:max-w-6xl 2xl:text-8xl">
-              Hauke Werner
-            </h1>
-
-            <p className="mx-auto mt-3 max-w-5xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-relaxed md:text-xl 2xl:max-w-6xl 2xl:text-2xl 2xl:leading-relaxed">
-              Ich verbinde betriebswirtschaftliches Prozessverständnis mit Daten
-              und technischen Lösungen.
-              <br className="hidden sm:block" />
-              <span className="sm:hidden"> </span>
-              Mich interessieren digitale Geschäftsprozesse, Systeme und deren praktische Umsetzung.
-            </p>
-
-            <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4 2xl:mt-12 2xl:gap-5">
-              <a
-                href="/cv.pdf"
-                download
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto 2xl:px-7 2xl:py-3.5 2xl:text-base"
-              >
-                <Download
-                  className="size-4 shrink-0 2xl:size-5"
-                  aria-hidden="true"
-                />
-                Lebenslauf herunterladen
-              </a>
-
-              <Link
-                href="#projekte"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary sm:w-auto 2xl:px-7 2xl:py-3.5 2xl:text-base"
-              >
-                Projekte ansehen
-              </Link>
-            </div>
-
-            <p className="mx-auto mt-5 max-w-xl text-xs leading-5 text-muted-foreground sm:text-sm 2xl:mt-6 2xl:max-w-2xl 2xl:text-base">
-              Verfügbar ab sofort · 15 Std./Woche im Semester · 30 Std. in der
-              vorlesungsfreien Zeit
-            </p>
+        <section className="relative flex min-h-[calc(100svh-56px)] flex-col items-center justify-center px-5 text-center">
+          <p className="intro-up inline-flex items-center gap-2.5 text-sm font-medium text-[#6e6e73]">
+            <span className="soft-pulse size-2 rounded-full bg-[#0071e3]" aria-hidden="true" />
+            {hero.kicker}
+          </p>
+          <h1
+            className="intro-up mt-6 text-[clamp(64px,11vw,148px)] leading-[0.95] font-bold tracking-[-0.05em]"
+            style={{ animationDelay: '120ms' }}
+          >
+            {hero.titel}
+          </h1>
+          <p
+            className="intro-up mx-auto mt-7 max-w-[640px] text-[clamp(19px,1.8vw,24px)] leading-[1.45] text-[#6e6e73]"
+            style={{ animationDelay: '260ms' }}
+          >
+            {hero.untertitel}
+          </p>
+          <div
+            className="intro-up mt-11 flex flex-wrap items-center justify-center gap-x-7 gap-y-3"
+            style={{ animationDelay: '400ms' }}
+          >
+            <a
+              href="/cv.pdf"
+              download
+              className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3.5 text-base font-medium text-white transition-all hover:scale-[1.03] hover:bg-[#0077ed]"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              {hero.buttonLebenslauf}
+            </a>
+            <a href="#projekte" className="text-base text-[#0066cc] hover:underline">
+              {hero.linkProjekte}
+            </a>
           </div>
+          <a
+            href="#ueber-mich"
+            className="absolute bottom-8 flex flex-col items-center gap-1 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f]"
+          >
+            {hero.scrollHinweis}
+            <ChevronDown className="size-4 animate-bounce" aria-hidden="true" />
+          </a>
         </section>
 
-        {/* Über mich */}
-        <section
-          aria-labelledby="ueber-mich"
-          className="section-alt border-t border-border/60"
-        >
-          <div className="mx-auto w-full max-w-[1400px] px-5 py-24 sm:px-6 sm:py-28 md:py-32 lg:px-10 lg:py-36 xl:px-20 2xl:max-w-[1600px] 2xl:py-44">
-            <div className="mx-auto max-w-5xl 2xl:max-w-6xl">
-              <div className="grid items-center gap-10 md:grid-cols-[180px_1fr] md:gap-12 lg:grid-cols-[220px_1fr] lg:gap-16 2xl:grid-cols-[250px_1fr] 2xl:gap-20">
-                <figure className="mx-auto w-full max-w-[140px] sm:max-w-[150px] md:mx-0 md:max-w-[160px] 2xl:max-w-[200px]">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-border bg-card">
+        {/* Über mich – Bild links, Text rechts */}
+        <section id="ueber-mich" className={screen} style={grauVerlauf}>
+          <div className={wrap}>
+            <Reveal>
+              <Heading {...ueberMichHeading} />
+            </Reveal>
+            <div className="mt-8 grid gap-4 md:grid-cols-12">
+              <Reveal className="md:col-span-4" delay={100}>
+                <div className={`relative h-full min-h-[360px] overflow-hidden p-2 ${karte}`}>
+                  <div className="relative h-full min-h-[344px] overflow-hidden rounded-[22px]">
                     <Image
-                      src="/HW.PNG"
+                      src="/hauke-werner.jpg"
                       alt="Porträt von Hauke Werner"
                       fill
-                      className="object-cover"
-                      sizes="(max-width: 767px) 150px, (min-width: 1536px) 200px, 160px"
-                      priority
+                      sizes="(max-width: 768px) 90vw, 400px"
+                      className="object-cover object-top"
                     />
                   </div>
-
-                  <figcaption className="mt-3 text-center text-sm font-medium text-muted-foreground 2xl:text-base">
-                    Hauke Werner
-                  </figcaption>
-                </figure>
-
-                <div className="text-center md:text-left">
-                  <h2
-                    id="ueber-mich"
-                    className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl 2xl:text-5xl"
-                  >
-                    Über mich
-                  </h2>
-
-                  <div className="mt-6 space-y-5 text-left text-sm leading-7 text-muted-foreground sm:text-base sm:leading-relaxed 2xl:mt-8 2xl:space-y-6 2xl:text-lg 2xl:leading-8">
-                    <p>
-                      Ich studiere BWL im zweiten Semester an der Universität Bayreuth und interessiere mich besonders für die Schnittstelle zwischen Wirtschaft, Digitalisierung und IT. Aktuell suche ich eine Werkstudentenstelle, in der ich früh praktische Erfahrung sammeln und reale Unternehmensabläufe kennenlernen kann.
-                    </p>
-
-                    <p>
-                      Mich interessiert, wie Unternehmen mit Daten, Software und digitalen Systemen arbeiten und wie sich betriebliche Abläufe sinnvoll unterstützen und verbessern lassen.
-                    </p>
-
-                    <p>
-                      Wichtig ist mir, wirtschaftliches Verständnis mit technischer Umsetzung zu verbinden. Ich möchte verstehen, wie Unternehmen arbeiten, wie Entscheidungen getroffen werden und wie digitale Lösungen dabei praktisch eingesetzt werden können.
-                    </p>
+                </div>
+              </Reveal>
+              <Reveal className="md:col-span-8" delay={200}>
+                <div className={`h-full p-8 sm:p-10 ${karte}`}>
+                  <div className="space-y-5 text-[18px] leading-relaxed text-[#2d2d30]">
+                    {ueberMich.map((a) => (
+                      <p key={a.slice(0, 20)}>{a}</p>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Projekte */}
-        <section
-          aria-labelledby="projekte-heading"
-          id="projekte"
-          className="section-light scroll-mt-20 border-t border-border/60"
-        >
-          <div className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-6 sm:py-20 md:py-24 lg:px-10 2xl:max-w-[1600px] 2xl:py-32">
-            <h2
-              id="projekte-heading"
-              className="text-center font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl 2xl:text-5xl"
-            >
-              Projekte
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-2xl px-1 text-center text-sm leading-7 text-muted-foreground sm:text-base sm:leading-relaxed 2xl:mt-5 2xl:max-w-3xl 2xl:text-lg">
-              Eigene Projekte an der Schnittstelle von Geschäftsprozessen, Daten und technischer Umsetzung – von der Problemstellung bis zur wirtschaftlichen Bewertung.
-            </p>
-
-            <div className="mx-auto mt-8 w-full max-w-2xl sm:mt-10 2xl:mt-12 2xl:max-w-3xl">
-              {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+              </Reveal>
+              {verfuegbarkeit.map((v, i) => (
+                <Reveal key={v.wert} className="md:col-span-4" delay={300 + i * 90}>
+                  <div className={`flex h-full flex-col items-center justify-center px-6 py-8 text-center ${karte}`}>
+                    <p className="text-[44px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f]">{v.wert}</p>
+                    <p className="mt-3 text-[15px] text-[#6e6e73]">{v.label}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Wo ich unterstütze */}
-        <section
-          aria-labelledby="unterstuetzung"
-          className="section-alt border-t border-border/60"
-        >
-          <div className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-6 sm:py-20 md:py-24 lg:px-10 2xl:max-w-[1600px] 2xl:py-32">
-            <div className="mx-auto max-w-6xl 2xl:max-w-7xl">
-              <div className="mx-auto max-w-2xl text-center 2xl:max-w-3xl">
-                <p className="text-xs font-medium tracking-wide text-primary sm:text-sm 2xl:text-base">
-                  Meine Arbeitsbereiche
-                </p>
-
-                <h2
-                  id="unterstuetzung"
-                  className="mt-3 font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl 2xl:text-5xl"
-                >
-                  Wo ich unterstütze
-                </h2>
-
-                <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base sm:leading-relaxed 2xl:mt-5 2xl:text-lg">
-                  An der Schnittstelle zwischen Prozessverständnis, technischer
-                  Umsetzung und operativer Entlastung.
-                </p>
-              </div>
-
-              <ol className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:mt-12 2xl:mt-14 2xl:gap-6">
-                {unterstuetzung.map((punkt) => (
-                  <li
-                    key={punkt.nummer}
-                    className="rounded-xl border border-border bg-card/70 p-5 transition-all duration-200 hover:border-primary/25 hover:bg-card sm:p-6 lg:p-7 2xl:p-8"
+        {/* Projekte – seitlich wischbar */}
+        <section id="projekte" className={screen}>
+          <div className={wrap}>
+            <Reveal>
+              <Heading {...projekteHeading} />
+            </Reveal>
+            <Reveal delay={100}>
+              <Carousel label="Projekte">
+                {projects.map((p, i) => (
+                  <Link
+                    key={p.slug}
+                    data-card
+                    href={`/projekt/${p.slug}`}
+                    className={`group flex min-h-[420px] w-[340px] max-w-[82vw] shrink-0 snap-start flex-col overflow-hidden ${karte} transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_-12px_rgba(0,113,227,0.22)] sm:w-[360px]`}
                   >
-                    <div className="flex items-start justify-between gap-4 sm:gap-6">
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-primary sm:text-xs sm:tracking-[0.16em] 2xl:text-sm">
-                          Arbeitsbereich
-                        </p>
-
-                        <h3 className="mt-3 text-base font-semibold leading-snug text-foreground sm:text-lg 2xl:text-xl">
-                          {punkt.titel}
-                        </h3>
-                      </div>
-
-                      <span
-                        className="shrink-0 font-serif text-2xl font-semibold text-primary/40 sm:text-3xl 2xl:text-4xl"
-                        aria-hidden="true"
-                      >
-                        {punkt.nummer}
+                    <div
+                      className="flex h-28 items-end justify-between px-7 pb-4"
+                      style={{ background: `linear-gradient(135deg, ${projektBlau}, rgba(255,255,255,0))` }}
+                    >
+                      <span className="text-[44px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f]/15">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className="flex size-10 items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-500 group-hover:rotate-45">
+                        <ArrowUpRight className="size-5" aria-hidden="true" />
                       </span>
                     </div>
-
-                    <p className="mt-4 text-sm leading-6 text-muted-foreground sm:leading-7 lg:text-base 2xl:mt-5 2xl:text-lg 2xl:leading-8">
-                      {punkt.text}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2 sm:mt-6">
-                      {punkt.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground 2xl:px-4 2xl:py-1.5 2xl:text-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="flex flex-1 flex-col px-7 pt-4 pb-7">
+                      <h3 className="text-[23px] leading-tight font-bold tracking-tight">{p.title}</h3>
+                      <p className="mt-3 text-[15px] leading-relaxed text-[#424245]">{p.teaser}</p>
+                      <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
+                        {p.tags.map((t) => (
+                          <span key={t} className="rounded-full bg-[#f5f5f7] px-3 py-1 text-[12px] font-medium">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </li>
+                  </Link>
                 ))}
-              </ol>
-            </div>
+              </Carousel>
+            </Reveal>
           </div>
         </section>
 
-        {/* Kontakt */}
-        <section
-          aria-labelledby="kontakt-heading"
-          id="kontakt"
-          className="section-light scroll-mt-20 border-t border-border/60"
-        >
-          <div className="mx-auto w-full max-w-[1400px] px-5 py-16 sm:px-6 sm:py-20 lg:px-10 2xl:max-w-[1600px] 2xl:py-28">
-            <h2
-              id="kontakt-heading"
-              className="text-center font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl 2xl:text-5xl"
-            >
-              Kontakt
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-7 text-muted-foreground sm:text-base 2xl:mt-5 2xl:max-w-3xl 2xl:text-lg">
-              Sie möchten sich austauschen oder sehen eine passende
-              Werkstudentenstelle? Schreiben Sie mir gerne direkt.
-            </p>
-
-            <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4 2xl:mt-10 2xl:gap-5">
-              <a
-                href="mailto:hauke.werner@gmx.net"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary sm:w-auto 2xl:px-6 2xl:py-3 2xl:text-base"
-              >
-                <Mail
-                  className="size-4 shrink-0 2xl:size-5"
-                  aria-hidden="true"
-                />
-                E-Mail
-              </a>
-
-              <a
-                href="https://wa.me/491794178724"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary sm:w-auto 2xl:px-6 2xl:py-3 2xl:text-base"
-              >
-                <Phone
-                  className="size-4 shrink-0 2xl:size-5"
-                  aria-hidden="true"
-                />
-                WhatsApp
-              </a>
-            </div>
+        {/* Wo ich unterstütze */}
+        <section id="arbeitsbereiche" className={screen} style={grauVerlauf}>
+          <div className={wrap}>
+            <Reveal>
+              <Heading {...arbeitsbereicheHeading} />
+            </Reveal>
+            <ol className="mt-8 grid gap-4 md:grid-cols-2">
+              {arbeitsbereiche.map((b, i) => (
+                <Reveal key={b.nummer} as="li" delay={i * 100}>
+                  <div className={`flex h-full gap-6 p-7 sm:p-8 ${karte}`}>
+                    <span className="bg-gradient-to-b from-[#0071e3] to-[#30b0c7] bg-clip-text text-[48px] leading-none font-bold tracking-[-0.05em] text-transparent">
+                      {b.nummer}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-[21px] leading-snug font-bold tracking-tight">{b.titel}</h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#424245]">{b.text}</p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {b.tags.map((t) => (
+                          <span key={t} className="rounded-full bg-[#f5f5f7] px-3 py-1 text-[12px] font-medium">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </section>
       </main>
 
       <SiteFooter />
-    </>
+
+    </div>
   )
 }

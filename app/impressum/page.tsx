@@ -2,29 +2,30 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { card, grauVerlauf } from '@/lib/styles'
 
 export default function ImpressumPage() {
   return (
     <>
       <SiteHeader />
 
-      <main className="section-light min-h-[70vh]">
-        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
+      <main className="min-h-[70vh] bg-white" style={grauVerlauf}>
+        <div className="mx-auto w-full max-w-[920px] px-5 pt-12 pb-20 sm:px-10 sm:pt-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 text-sm text-[#0066cc] hover:underline"
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4" aria-hidden="true" />
             Zurück zur Startseite
           </Link>
 
-          <h1 className="mt-10 font-serif text-4xl font-semibold tracking-tight text-foreground">
+          <h1 className="intro-up mt-10 text-[clamp(36px,5vw,56px)] leading-none font-bold tracking-[-0.04em]">
             Impressum
           </h1>
 
-          <div className="mt-8 space-y-8 text-base leading-7 text-muted-foreground">
+          <div className={`intro-up mt-10 p-8 text-[16px] leading-relaxed text-[#424245] sm:p-12 [&>section+section]:mt-8 [&>section+section]:border-t [&>section+section]:border-black/[0.06] [&>section+section]:pt-8 ${card}`} style={{ animationDelay: '150ms' }}>
             <section>
-              <h2 className="font-semibold text-foreground">
+              <h2 className="text-[19px] font-semibold tracking-tight text-[#1d1d1f]">
                 Angaben gemäß § 18 Abs. 1 MStV
               </h2>
 
@@ -38,21 +39,21 @@ export default function ImpressumPage() {
             </section>
 
             <section>
-              <h2 className="font-semibold text-foreground">Kontakt</h2>
+              <h2 className="text-[19px] font-semibold tracking-tight text-[#1d1d1f]">Kontakt</h2>
 
               <p className="mt-3">
                 E-Mail:{' '}
                 <a
-                  href="mailto:hauke.werner@gmx.net"
-                  className="underline underline-offset-4 hover:text-foreground"
+                  href="mailto:kontakt@hauke-werner.de"
+                  className="text-[#0066cc] hover:underline"
                 >
-                  hauke.werner@gmx.net
+                  kontakt@hauke-werner.de
                 </a>
                 <br />
                 Telefon:{' '}
                 <a
                   href="tel:+491794178724"
-                  className="underline underline-offset-4 hover:text-foreground"
+                  className="text-[#0066cc] hover:underline"
                 >
                   +49 179 4178724
                 </a>

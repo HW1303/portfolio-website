@@ -1,0 +1,30 @@
+// Gemeinsame Bausteine für das Design – hier zentral anpassen.
+
+/** Inhaltsbreite und Seitenabstand */
+export const container = 'mx-auto w-full max-w-[1200px] px-5 sm:px-10'
+
+/** Weiße Karte mit runden Ecken, feinem Rand und weichem Schatten */
+export const card =
+  'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
+
+/** Hellgrauer Abschnitt mit weichem Übergang ins Weiß oben und unten (als style-Prop) */
+export const grauVerlauf = {
+  background: 'linear-gradient(to bottom, #ffffff 0%, #f5f5f7 18%, #f5f5f7 82%, #ffffff 100%)',
+}
+
+/** Kleines graues Label in Großbuchstaben über Karteninhalten */
+export const cardLabel =
+  'text-xs font-semibold tracking-[0.06em] text-[#6e6e73] uppercase'
+
+/** Reihe von Karten, die man seitlich durchscrollen kann */
+export const scrollRow = '-mx-1 flex gap-5 overflow-x-auto px-1 pt-7 pb-9'
+
+/** Abstand zwischen großen Abschnitten */
+export const section = 'scroll-mt-14 pt-14 sm:pt-20'
+
+/**
+ * Abschnitt, der mindestens eine Bildschirmhöhe füllt und seinen Inhalt
+ * vertikal zentriert – so ist beim Scrollen immer nur ein Bereich zu sehen.
+ */
+export const screenSection =
+  'flex min-h-[calc(100svh-56px)] scroll-mt-14 flex-col justify-center py-16'

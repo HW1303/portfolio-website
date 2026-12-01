@@ -1,67 +1,34 @@
-'use client'
-
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+
+const navLinks = [
+  { href: '/#ueber-mich', label: 'Über mich' },
+  { href: '/#projekte', label: 'Projekte' },
+  { href: '/#kontakt', label: 'Kontakt' },
+]
 
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40)
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll)
-
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? 'border-transparent bg-transparent'
-          : 'border-b border-primary/80 bg-primary'
-      }`}
-    >
-      <div className="flex w-full items-center justify-between px-5 py-4 sm:px-6 sm:py-5 lg:px-10 2xl:px-12 2xl:py-6">
-        <Link
-          href="/"
-          className={`shrink-0 font-serif text-sm font-semibold tracking-tight transition-colors duration-300 sm:text-base 2xl:text-lg ${
-            scrolled
-              ? 'text-foreground'
-              : 'text-primary-foreground'
-          }`}
-        >
-          Portfolio Website
+    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-[#f5f5f7]/75 text-[#1d1d1f] backdrop-blur-xl">
+      <div className="flex h-14 w-full items-center justify-between gap-6 px-5 sm:px-10">
+        <Link href="/" className="relative inline-block text-base font-semibold tracking-tight">
+          Portfolio
+          {/* Feine blaue Linie, die sich beim Laden einmal zeichnet */}
+          <span
+            aria-hidden="true"
+            className="line-draw absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-[#0071e3]"
+          />
         </Link>
 
-        <nav
-          aria-label="Hauptnavigation"
-          className="flex items-center gap-4 text-xs sm:gap-6 sm:text-sm lg:gap-8 2xl:gap-10 2xl:text-base"
-        >
-          <Link
-            href="/#projekte"
-            className={`transition-colors duration-300 ${
-              scrolled
-                ? 'text-muted-foreground hover:text-foreground'
-                : 'text-primary-foreground/80 hover:text-primary-foreground'
-            }`}
-          >
-            Projekte
-          </Link>
-
-          <Link
-            href="/#kontakt"
-            className={`transition-colors duration-300 ${
-              scrolled
-                ? 'text-muted-foreground hover:text-foreground'
-                : 'text-primary-foreground/80 hover:text-primary-foreground'
-            }`}
-          >
-            Kontakt
-          </Link>
+        <nav aria-label="Hauptnavigation" className="flex items-center gap-5 text-sm sm:gap-8">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-[#424245] transition-colors hover:text-black"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>
