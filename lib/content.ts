@@ -5,20 +5,23 @@ export const hero = {
   kicker: 'BWL-Student · Universität Bayreuth · Prozesse, Daten & Automatisierung',
   titel: 'Hauke Werner',
   untertitel:
-    'Ich unterstütze Teams im Tagesgeschäft und helfe dabei, Abläufe mit Daten und Automatisierung zu verbessern.',
+    'Abläufe im Unternehmen mit Daten und Automatisierung vereinfachen, gezeigt an eigenen Projekten.',
+  buttonProjekte: 'Projekte ansehen',
+  linkUeberMich: 'Über mich ›',
+  scrollHinweis: 'Zu den Projekten',
+  // nur noch von den alten Entwurfsseiten genutzt
   buttonLebenslauf: 'Lebenslauf herunterladen',
   linkProjekte: 'Projekte ansehen ›',
-  scrollHinweis: 'Mehr über mich',
 }
 
-export const ueberMichHeading = { title: 'Über mich.', muted: 'Was ich mitbringe.' }
+export const ueberMichHeading = { title: 'Über mich.', muted: 'Was mich antreibt.' }
 
 export const ueberMich = [
   'Ich studiere BWL mit Schwerpunkt Wirtschaftsinformatik an der Universität Bayreuth und beschäftige mich nebenbei damit, wie Unternehmen mit ihren Daten und Abläufen arbeiten und wo dabei im Alltag unnötig Zeit verloren geht.',
   'Mich reizt der Schritt vom Problem zur Lösung: einen Ablauf verstehen, die Daten dahinter zusammenführen, das Wiederkehrende automatisieren und am Ende bewerten, was es dem Unternehmen wirklich bringt.',
-  'Ich suche eine Werkstudentenstelle, in der ich echte Unternehmensabläufe kennenlerne, das Team im Tagesgeschäft unterstütze und Verantwortung für eigene Aufgaben übernehme.',
 ]
 
+/** Nur noch von den alten Entwurfsseiten genutzt */
 export const verfuegbarkeit = [
   { wert: '15 h', label: 'pro Woche im Semester' },
   { wert: '30 h', label: 'pro Woche in der vorlesungsfreien Zeit' },
@@ -27,38 +30,38 @@ export const verfuegbarkeit = [
 
 export const projekteHeading = {
   title: 'Projekte.',
-  muted: 'Von der Problemstellung bis zur wirtschaftlichen Bewertung.',
+  muted: 'Fiktive Case Studies aus dem Mittelstand.',
 }
 
 export const arbeitsbereicheHeading = {
-  title: 'Wo ich unterstütze.',
-  muted: 'Von der Analyse bis ins Tagesgeschäft.',
+  title: 'Wie ich arbeite.',
+  muted: 'Vom Problem bis zur wirtschaftlichen Bewertung.',
 }
 
 export const arbeitsbereiche = [
   {
     nummer: '01',
-    titel: 'Prozesse analysieren & modellieren',
-    text: 'Abläufe nachvollziehen, Zusammenhänge erkennen und Prozesse strukturiert dokumentieren.',
-    tags: ['Prozessanalyse', 'BPMN'],
+    titel: 'Analyse',
+    text: 'Den Ablauf verstehen: Wer macht was, wo entstehen Aufwand, Fehler und Wartezeiten?',
+    tags: ['Prozessanalyse', 'Ist-Zustand'],
   },
   {
     nummer: '02',
-    titel: 'Mit Daten & Software arbeiten',
-    text: 'Daten strukturiert verarbeiten und mich in bestehende Softwaretools, Systeme und Schnittstellen einarbeiten.',
-    tags: ['Python', 'SQL', 'Excel', 'Power BI'],
+    titel: 'Modellierung',
+    text: 'Prozess und Daten strukturiert abbilden und festlegen, wie die Lösung aussehen soll.',
+    tags: ['BPMN', 'Datenmodell'],
   },
   {
     nummer: '03',
-    titel: 'Digitale Lösungen umsetzen',
-    text: 'Technische Lösungen und Workflows entwickeln, testen und schrittweise verbessern.',
-    tags: ['n8n', 'Python', 'APIs'],
+    titel: 'Umsetzung',
+    text: 'Die Lösung bauen, mit realistischen Daten testen und schrittweise verbessern.',
+    tags: ['Python', 'SQL', 'n8n', 'Power BI'],
   },
   {
     nummer: '04',
-    titel: 'Im Tagesgeschäft mit anpacken',
-    text: 'Daten pflegen, Ergebnisse prüfen, Aufgaben dokumentieren und Teams zuverlässig im operativen Alltag unterstützen.',
-    tags: ['Datenpflege', 'Operative Unterstützung', 'Microsoft 365'],
+    titel: 'Wirtschaftliche Bewertung',
+    text: 'Aufwand und Nutzen nachvollziehbar gegenüberstellen, mit offen gelegten Annahmen.',
+    tags: ['Aufwand & Nutzen', 'Annahmen'],
   },
 ]
 

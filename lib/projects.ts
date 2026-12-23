@@ -23,7 +23,7 @@ export const projects: Project[] = [
     slug: 'kundenanfragen-erfassung',
     title: 'Automatisierte Erfassung von Kundenanfragen',
     teaser:
-      'Anfragen aus Kontaktformular und E-Mail werden automatisch erfasst und sofort bestätigt. Kein Abtippen, keine Übertragungsfehler, jede offene Anfrage im Blick. So gehen weniger Kunden an die Konkurrenz verloren.',
+      'Anfragen über Kontaktformular und E-Mail werden automatisch ausgelesen, mit Anfragenummer, Datum und Status in einer zentralen Liste erfasst, und der Kunde erhält eine Eingangsbestätigung.',
     tags: ['n8n', 'OpenAI', 'Gmail', 'Google Sheets'],
     lesezeit: 'ca. 3 Min.',
     cardColor: '#d6e6fb',
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     slug: 'monatsreporting-nachkalkulation',
     title: 'Nachkalkulation auf Knopfdruck',
     teaser:
-      'Arbeitszeiten, Material und Rechnungen lagen getrennt, eine Nachkalkulation war nicht möglich. Jetzt zeigt ein Dashboard den Deckungsbeitrag pro Auftrag und Monat, aktualisiert in wenigen Minuten statt in stundenlanger Handarbeit.',
+      'Daten aus Stempeluhr, Einsatzplan, Materialeinkäufen und Rechnungen werden automatisch zusammengeführt und in einem Dashboard ausgewertet: Wie lief der Monat, und welche Aufträge haben sich gelohnt?',
     tags: ['Python', 'Power BI', 'Excel'],
     lesezeit: 'ca. 8 Min.',
     cardColor: '#d6e6fb',
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     slug: 'n8n-bestell-angebotsabgleich',
     title: 'Abgleich von Kundenbestellungen mit Angeboten',
     teaser:
-      'Bestellungen als PDF werden automatisch ausgelesen und mit dem Angebot abgeglichen. Bei Abweichungen entscheidet ein Mitarbeiter, bevor der Auftrag freigegeben wird. Kein Abtippen, weniger Fehler, schnellere Auftragsbestätigung.',
+      'PDF-Bestellungen werden automatisch erfasst, passenden Angeboten zugeordnet, auf Abweichungen geprüft und je nach Ergebnis automatisiert verarbeitet oder zur Klärung übergeben.',
     tags: ['n8n', 'OpenAI', 'PostgreSQL', 'BPMN'],
     lesezeit: 'ca. 15 Min.',
     cardColor: '#e8f0fb',

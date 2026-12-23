@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Clock, ChevronDown, Download } from 'lucide-react'
+import { ArrowUpRight, Clock, ChevronDown } from 'lucide-react'
 import { Reveal } from '@/components/entwuerfe/reveal'
 import { Carousel } from '@/components/entwuerfe/carousel'
 import { SiteHeader } from '@/components/site-header'
@@ -13,7 +13,6 @@ import {
   projekteHeading,
   ueberMich,
   ueberMichHeading,
-  verfuegbarkeit,
 } from '@/lib/content'
 
 // STARTSEITE (aus Entwurf 7 übernommen)
@@ -24,8 +23,8 @@ const screen = 'flex min-h-[calc(100svh/var(--page-zoom)_-_56px)] scroll-mt-14 f
 const karte = 'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
 const grauVerlauf = {
   background: [
-    // feines Punktraster (fest am Fenster, damit es über alle Abschnitte durchläuft)
-    'radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1.4px) 0 0 / 22px 22px fixed',
+    // feines Punktraster
+    'radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1.4px) 0 0 / 22px 22px',
     // hellgraue Fläche, die oben und unten in Weiß ausläuft
     'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
   ].join(', '),
@@ -72,70 +71,22 @@ export default function HomePage() {
             style={{ animationDelay: '400ms' }}
           >
             <a
-              href="/cv.pdf"
-              download
+              href="#projekte"
               className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3.5 text-base font-medium text-white transition-all hover:scale-[1.03] hover:bg-[#0077ed]"
             >
-              <Download className="size-4" aria-hidden="true" />
-              {hero.buttonLebenslauf}
+              {hero.buttonProjekte}
             </a>
-            <a href="#projekte" className="text-base text-[#0066cc] hover:underline">
-              {hero.linkProjekte}
+            <a href="#ueber-mich" className="text-base text-[#0066cc] hover:underline">
+              {hero.linkUeberMich}
             </a>
           </div>
           <a
-            href="#ueber-mich"
+            href="#projekte"
             className="absolute bottom-8 flex flex-col items-center gap-1 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f]"
           >
             {hero.scrollHinweis}
             <ChevronDown className="size-4 animate-bounce" aria-hidden="true" />
           </a>
-        </section>
-
-        {/* Über mich – Bild links, Text rechts */}
-        <section id="ueber-mich" className={screen} style={grauVerlauf}>
-          <div className={wrap}>
-            <Reveal>
-              <Heading {...ueberMichHeading} />
-            </Reveal>
-            <div className="mt-8 grid gap-4 md:grid-cols-12">
-              <Reveal className="md:col-span-4" delay={100}>
-                <div className={`relative h-full min-h-[360px] overflow-hidden p-2 ${karte}`}>
-                  <div className="relative h-full min-h-[344px] overflow-hidden rounded-[22px]">
-                    <Image
-                      src="/hauke-werner.jpg"
-                      alt="Porträt von Hauke Werner"
-                      fill
-                      sizes="(max-width: 768px) 90vw, 400px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </Reveal>
-              <Reveal className="md:col-span-8" delay={200}>
-                <div className={`flex h-full flex-col overflow-hidden ${karte}`}>
-                  <div className="flex-1 p-8 sm:p-10">
-                    <div className="space-y-5 text-[18px] leading-relaxed text-[#2d2d30]">
-                      {ueberMich.map((a) => (
-                        <p key={a.slice(0, 20)}>{a}</p>
-                      ))}
-                    </div>
-                  </div>
-                  {/* Verfügbarkeit als kompakte Zeile direkt unter dem Text */}
-                  <div className="grid grid-cols-3 divide-x divide-black/[0.06] border-t border-black/[0.06]">
-                    {verfuegbarkeit.map((v) => (
-                      <div key={v.wert} className="px-3 py-5 text-center sm:px-6">
-                        <p className="text-[clamp(20px,2.4vw,28px)] leading-none font-bold tracking-[-0.03em] text-[#1d1d1f]">
-                          {v.wert}
-                        </p>
-                        <p className="mt-2 text-[12px] leading-snug text-[#6e6e73] sm:text-[13px]">{v.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
         </section>
 
         {/* Projekte – seitlich wischbar */}
@@ -186,9 +137,41 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Wo ich unterstütze */}
-        <section id="arbeitsbereiche" className={screen} style={grauVerlauf}>
+        {/* Über mich – Bild links, Text rechts */}
+        <section id="ueber-mich" className={screen} style={grauVerlauf}>
           <div className={wrap}>
+            <Reveal>
+              <Heading {...ueberMichHeading} />
+            </Reveal>
+            <div className="mt-8 grid gap-4 md:grid-cols-12">
+              <Reveal className="md:col-span-4" delay={100}>
+                <div className={`relative h-full min-h-[360px] overflow-hidden p-2 ${karte}`}>
+                  <div className="relative h-full min-h-[344px] overflow-hidden rounded-[22px]">
+                    <Image
+                      src="/hauke-werner.jpg"
+                      alt="Porträt von Hauke Werner"
+                      fill
+                      sizes="(max-width: 768px) 90vw, 400px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </Reveal>
+              <Reveal className="md:col-span-8" delay={200}>
+                <div className={`flex h-full flex-col overflow-hidden ${karte}`}>
+                  <div className="flex flex-1 flex-col justify-center p-8 sm:p-10">
+                    <div className="space-y-5 text-[18px] leading-relaxed text-[#2d2d30]">
+                      {ueberMich.map((a) => (
+                        <p key={a.slice(0, 20)}>{a}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Wie ich arbeite */}
+            <div id="arbeitsweise" className="mt-16 scroll-mt-14" />
             <Reveal>
               <Heading {...arbeitsbereicheHeading} />
             </Reveal>
@@ -216,6 +199,7 @@ export default function HomePage() {
             </ol>
           </div>
         </section>
+
       </main>
 
       <SiteFooter />

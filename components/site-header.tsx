@@ -1,8 +1,8 @@
 import Link from 'next/link'
 
 const navLinks = [
-  { href: '/#ueber-mich', label: 'Über mich' },
   { href: '/#projekte', label: 'Projekte' },
+  { href: '/#ueber-mich', label: 'Über mich' },
   { href: '/#kontakt', label: 'Kontakt' },
 ]
 

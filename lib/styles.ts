@@ -10,8 +10,8 @@ export const card =
 /** Hellgrauer Abschnitt mit weichem Übergang ins Weiß oben und unten (als style-Prop) */
 export const grauVerlauf = {
   background: [
-    // feines Punktraster (fest am Fenster, damit es über alle Abschnitte durchläuft)
-    'radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1.4px) 0 0 / 22px 22px fixed',
+    // feines Punktraster
+    'radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1.4px) 0 0 / 22px 22px',
     // hellgraue Fläche, die oben und unten in Weiß ausläuft
     'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
   ].join(', '),
