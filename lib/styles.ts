@@ -27,4 +27,4 @@ export const section = 'scroll-mt-14 pt-14 sm:pt-20'
  * vertikal zentriert – so ist beim Scrollen immer nur ein Bereich zu sehen.
  */
 export const screenSection =
-  'flex min-h-[calc(100svh-56px)] scroll-mt-14 flex-col justify-center py-16'
+  'flex min-h-[calc(100svh/var(--page-zoom)_-_56px)] scroll-mt-14 flex-col justify-center py-16'

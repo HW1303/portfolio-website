@@ -20,7 +20,7 @@ import {
 // Texte stehen in lib/content.ts, Projekte in lib/projects.ts.
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-10'
-const screen = 'flex min-h-[calc(100svh-56px)] scroll-mt-14 flex-col justify-center py-20'
+const screen = 'flex min-h-[calc(100svh/var(--page-zoom)_-_56px)] scroll-mt-14 flex-col justify-center py-20'
 const karte = 'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
 const grauVerlauf = {
   background: 'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
@@ -45,7 +45,7 @@ export default function HomePage() {
 
       <main id="top" className="overflow-x-hidden">
         {/* Hero */}
-        <section className="relative flex min-h-[calc(100svh-56px)] flex-col items-center justify-center px-5 text-center">
+        <section className="relative flex min-h-[calc(100svh/var(--page-zoom)_-_56px)] flex-col items-center justify-center px-5 text-center">
           <p className="intro-up inline-flex items-center gap-2.5 text-sm font-medium text-[#6e6e73]">
             <span className="soft-pulse size-2 rounded-full bg-[#0071e3]" aria-hidden="true" />
             {hero.kicker}
