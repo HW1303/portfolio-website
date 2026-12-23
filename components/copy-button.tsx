@@ -21,7 +21,7 @@ export function CopyButton({ text, label = 'Kopieren' }: { text: string; label?:
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8ed]"
+      className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#dcdce1]"
     >
       {copied ? (
         <Check className="size-4 text-primary" aria-hidden="true" />

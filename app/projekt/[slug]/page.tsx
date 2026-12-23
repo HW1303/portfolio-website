@@ -10,10 +10,14 @@ import { Reveal } from '@/components/entwuerfe/reveal'
 import { SectionHeading } from '@/components/section-heading'
 import { card, cardLabel, container, grauVerlauf } from '@/lib/styles'
 import { B2BAuftragseingang } from '@/components/case-studies/b2b-auftragseingang'
+import { Kundenanfragen } from '@/components/case-studies/kundenanfragen'
+import { Monatsreporting } from '@/components/case-studies/monatsreporting'
 
 // Projekte mit eigener, ausführlicher Case Study. Alle anderen nutzen die Standardvorlage unten.
 const caseStudies: Record<string, () => React.JSX.Element> = {
   'n8n-bestell-angebotsabgleich': B2BAuftragseingang,
+  'kundenanfragen-erfassung': Kundenanfragen,
+  'monatsreporting-nachkalkulation': Monatsreporting,
 }
 
 type Props = {
@@ -99,7 +103,7 @@ export default async function ProjectPage({ params }: Props) {
             aria-label="Eingesetzte Werkzeuge"
           >
             {project.tags.map((tag) => (
-              <li key={tag} className="rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[13px] font-medium">
+              <li key={tag} className="rounded-full bg-[#e8e8ed] px-3 py-1.5 text-[13px] font-medium">
                 {tag}
               </li>
             ))}

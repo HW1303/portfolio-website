@@ -8,7 +8,7 @@ const navLinks = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-[#f5f5f7]/75 text-[#1d1d1f] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-[#e8e8ed]/75 text-[#1d1d1f] backdrop-blur-xl">
       <div className="flex h-14 w-full items-center justify-between gap-6 px-5 sm:px-10">
         <Link href="/" className="relative inline-block text-base font-semibold tracking-tight">
           Portfolio

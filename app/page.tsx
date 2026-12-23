@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, ChevronDown, Download } from 'lucide-react'
+import { ArrowUpRight, Clock, ChevronDown, Download } from 'lucide-react'
 import { Reveal } from '@/components/entwuerfe/reveal'
 import { Carousel } from '@/components/entwuerfe/carousel'
 import { SiteHeader } from '@/components/site-header'
@@ -23,7 +23,7 @@ const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-10'
 const screen = 'flex min-h-[calc(100svh-56px)] scroll-mt-14 flex-col justify-center py-20'
 const karte = 'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
 const grauVerlauf = {
-  background: 'linear-gradient(to bottom, #ffffff 0%, #f5f5f7 18%, #f5f5f7 82%, #ffffff 100%)',
+  background: 'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
 }
 /** Einheitliches Blau für alle Projektkarten */
 const projektBlau = '#d6e6fb'
@@ -51,19 +51,19 @@ export default function HomePage() {
             {hero.kicker}
           </p>
           <h1
-            className="intro-up mt-6 text-[clamp(64px,11vw,148px)] leading-[0.95] font-bold tracking-[-0.05em]"
+            className="intro-up mt-5 text-[clamp(52px,8.5vw,112px)] leading-[0.95] font-bold tracking-[-0.05em]"
             style={{ animationDelay: '120ms' }}
           >
             {hero.titel}
           </h1>
           <p
-            className="intro-up mx-auto mt-7 max-w-[640px] text-[clamp(19px,1.8vw,24px)] leading-[1.45] text-[#6e6e73]"
+            className="intro-up mx-auto mt-6 max-w-[600px] text-[clamp(18px,1.6vw,21px)] leading-[1.45] text-[#6e6e73]"
             style={{ animationDelay: '260ms' }}
           >
             {hero.untertitel}
           </p>
           <div
-            className="intro-up mt-11 flex flex-wrap items-center justify-center gap-x-7 gap-y-3"
+            className="intro-up mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3"
             style={{ animationDelay: '400ms' }}
           >
             <a
@@ -155,11 +155,15 @@ export default function HomePage() {
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col px-7 pt-4 pb-7">
-                      <h3 className="text-[23px] leading-tight font-bold tracking-tight">{p.title}</h3>
+                      <p className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#6e6e73]">
+                        <Clock className="size-3.5" aria-hidden="true" />
+                        {p.lesezeit} Lesezeit
+                      </p>
+                      <h3 className="mt-2 text-[23px] leading-tight font-bold tracking-tight">{p.title}</h3>
                       <p className="mt-3 text-[15px] leading-relaxed text-[#424245]">{p.teaser}</p>
                       <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
                         {p.tags.map((t) => (
-                          <span key={t} className="rounded-full bg-[#f5f5f7] px-3 py-1 text-[12px] font-medium">
+                          <span key={t} className="rounded-full bg-[#e8e8ed] px-3 py-1 text-[12px] font-medium">
                             {t}
                           </span>
                         ))}
@@ -190,7 +194,7 @@ export default function HomePage() {
                       <p className="mt-2 text-[15px] leading-relaxed text-[#424245]">{b.text}</p>
                       <div className="mt-4 flex flex-wrap gap-1.5">
                         {b.tags.map((t) => (
-                          <span key={t} className="rounded-full bg-[#f5f5f7] px-3 py-1 text-[12px] font-medium">
+                          <span key={t} className="rounded-full bg-[#e8e8ed] px-3 py-1 text-[12px] font-medium">
                             {t}
                           </span>
                         ))}

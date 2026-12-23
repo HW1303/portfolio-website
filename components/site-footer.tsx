@@ -57,7 +57,7 @@ export function SiteFooter() {
       </div>
 
       {/* Fußzeile */}
-      <div className="border-t border-black/10 text-[#6e6e73]">
+      <div className="border-t border-black/5 bg-[#e8e8ed] text-[#6e6e73]">
         <div className="flex w-full flex-col gap-3 px-5 pt-5 pb-8 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <p>© {new Date().getFullYear()} Hauke Werner</p>
           <div className="flex gap-6">

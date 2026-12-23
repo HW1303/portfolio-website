@@ -10,6 +10,8 @@ export type Project = {
   /** Ein bis zwei Sätze für die Projektkarte auf der Startseite */
   teaser: string
   tags: string[]
+  /** Geschätzte Lesezeit der Projektseite, z. B. 'ca. 8 Min.' */
+  lesezeit: string
   /** Hintergrundfarbe der Fläche unten in der Projektkarte */
   cardColor: string
   /** Inhaltsabschnitte der Projekt-Unterseite, in dieser Reihenfolge */
@@ -18,11 +20,34 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'n8n-bestell-angebotsabgleich',
-    title: 'Automatisierter B2B-Auftragseingang',
+    slug: 'kundenanfragen-erfassung',
+    title: 'Automatisierte Erfassung von Kundenanfragen',
     teaser:
-      'Vom PDF-Anhang zum geprüften Auftrag: Ich habe einen manuellen B2B-Auftragseingang analysiert, modelliert und als MVP automatisiert – inklusive Abweichungsprüfung und Human-in-the-Loop.',
-    tags: ['Prozessautomatisierung', 'BPMN', 'n8n', 'PostgreSQL', 'OpenAI'],
+      'Anfragen aus Kontaktformular und E-Mail werden automatisch erfasst und sofort bestätigt. Kein Abtippen, keine Übertragungsfehler, jede offene Anfrage im Blick. So gehen weniger Kunden an die Konkurrenz verloren.',
+    tags: ['n8n', 'OpenAI', 'Gmail', 'Google Sheets'],
+    lesezeit: 'ca. 3 Min.',
+    cardColor: '#d6e6fb',
+    // Inhalte der Unterseite stehen in components/case-studies/kundenanfragen.tsx
+    sections: [],
+  },
+  {
+    slug: 'monatsreporting-nachkalkulation',
+    title: 'Nachkalkulation auf Knopfdruck',
+    teaser:
+      'Arbeitszeiten, Material und Rechnungen lagen getrennt, eine Nachkalkulation war nicht möglich. Jetzt zeigt ein Dashboard den Deckungsbeitrag pro Auftrag und Monat, aktualisiert in wenigen Minuten statt in stundenlanger Handarbeit.',
+    tags: ['Python', 'Power BI', 'Excel'],
+    lesezeit: 'ca. 8 Min.',
+    cardColor: '#d6e6fb',
+    // Inhalte der Unterseite stehen in components/case-studies/monatsreporting.tsx
+    sections: [],
+  },
+  {
+    slug: 'n8n-bestell-angebotsabgleich',
+    title: 'Abgleich von Kundenbestellungen mit Angeboten',
+    teaser:
+      'Bestellungen als PDF werden automatisch ausgelesen und mit dem Angebot abgeglichen. Bei Abweichungen entscheidet ein Mitarbeiter, bevor der Auftrag freigegeben wird. Kein Abtippen, weniger Fehler, schnellere Auftragsbestätigung.',
+    tags: ['n8n', 'OpenAI', 'PostgreSQL', 'BPMN'],
+    lesezeit: 'ca. 15 Min.',
     cardColor: '#e8f0fb',
     sections: [
       {
@@ -37,30 +62,6 @@ export const projects: Project[] = [
         title: 'Ergebnis',
         text: 'Platzhalter: Was hat sich verbessert – Zeit, Fehler, Aufwand?',
       },
-    ],
-  },
-  {
-    slug: 'projekt-2',
-    title: 'Projekt 2',
-    teaser: 'Platzhalter: Kurzbeschreibung des zweiten Projekts in ein bis zwei Sätzen.',
-    tags: ['Tag 1', 'Tag 2'],
-    cardColor: '#fbefe6',
-    sections: [
-      { title: 'Ausgangslage', text: 'Platzhalter.' },
-      { title: 'Lösung', text: 'Platzhalter.' },
-      { title: 'Ergebnis', text: 'Platzhalter.' },
-    ],
-  },
-  {
-    slug: 'projekt-3',
-    title: 'Projekt 3',
-    teaser: 'Platzhalter: Kurzbeschreibung des dritten Projekts in ein bis zwei Sätzen.',
-    tags: ['Tag 1', 'Tag 2'],
-    cardColor: '#e9f5ea',
-    sections: [
-      { title: 'Ausgangslage', text: 'Platzhalter.' },
-      { title: 'Lösung', text: 'Platzhalter.' },
-      { title: 'Ergebnis', text: 'Platzhalter.' },
     ],
   },
 ]

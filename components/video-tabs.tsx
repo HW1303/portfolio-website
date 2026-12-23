@@ -19,7 +19,7 @@ export function VideoTabs({ tabs }: { tabs: VideoTab[] }) {
     <div>
       <div
         role="tablist"
-        className="inline-flex max-w-full flex-wrap gap-1 rounded-[22px] bg-[#e8e8ed] p-1"
+        className="inline-flex max-w-full flex-wrap gap-1 rounded-[22px] bg-[#dcdce1] p-1"
       >
         {tabs.map((tab) => {
           const isActive = tab.id === active.id

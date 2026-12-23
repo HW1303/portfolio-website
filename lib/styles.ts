@@ -9,7 +9,7 @@ export const card =
 
 /** Hellgrauer Abschnitt mit weichem Übergang ins Weiß oben und unten (als style-Prop) */
 export const grauVerlauf = {
-  background: 'linear-gradient(to bottom, #ffffff 0%, #f5f5f7 18%, #f5f5f7 82%, #ffffff 100%)',
+  background: 'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
 }
 
 /** Kleines graues Label in Großbuchstaben über Karteninhalten */
