@@ -11,9 +11,9 @@ const label = 'text-xs font-semibold tracking-[0.06em] text-[#6e6e73] uppercase'
 
 export function SiteFooter() {
   return (
-    <footer id="kontakt" className="scroll-mt-14 bg-white">
+    <footer id="kontakt" className="raster scroll-mt-14">
       {/* Kontakt */}
-      <div className="mx-auto w-full max-w-[1200px] px-5 py-24 sm:px-10">
+      <div className="mx-auto w-full max-w-[1200px] px-5 pt-24 pb-32 sm:px-10 sm:pb-40">
         <Reveal>
           <div className={`mx-auto max-w-[920px] overflow-hidden ${karte}`}>
             <div className="px-8 pt-10 pb-8 text-center sm:px-12">
@@ -57,7 +57,7 @@ export function SiteFooter() {
       </div>
 
       {/* Fußzeile */}
-      <div className="border-t border-black/5 bg-[#e8e8ed] text-[#6e6e73]">
+      <div className="border-t border-black/[0.08] bg-[#d2d2d7] text-[#515154]">
         <div className="flex w-full flex-col gap-3 px-5 pt-5 pb-8 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <p>© {new Date().getFullYear()} Hauke Werner</p>
           <div className="flex gap-6">

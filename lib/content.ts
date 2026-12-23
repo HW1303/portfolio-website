@@ -14,9 +14,9 @@ export const hero = {
 export const ueberMichHeading = { title: 'Über mich.', muted: 'Was ich mitbringe.' }
 
 export const ueberMich = [
-  'Neben meinem BWL-Studium an der Universität Bayreuth baue ich mir gezielt technische Fähigkeiten auf: Datenverarbeitung (Python, SQL), Auswertung und Visualisierung (Excel, Power BI) und Automatisierung (n8n).',
-  'Mich interessiert, wie sich betriebliche Abläufe mit Daten und technischen Lösungen verbessern lassen. Dabei steht für mich der wirtschaftliche Nutzen im Vordergrund.',
-  'Ich suche eine Werkstudentenstelle, in der ich echte Unternehmensabläufe kennenlerne, das Team im Tagesgeschäft unterstütze und Verantwortung für erste eigene Aufgaben übernehme.',
+  'Ich studiere BWL mit Schwerpunkt Wirtschaftsinformatik an der Universität Bayreuth und beschäftige mich nebenbei damit, wie Unternehmen mit ihren Daten und Abläufen arbeiten und wo dabei im Alltag unnötig Zeit verloren geht.',
+  'Mich reizt der Schritt vom Problem zur Lösung: einen Ablauf verstehen, die Daten dahinter zusammenführen, das Wiederkehrende automatisieren und am Ende bewerten, was es dem Unternehmen wirklich bringt.',
+  'Ich suche eine Werkstudentenstelle, in der ich echte Unternehmensabläufe kennenlerne, das Team im Tagesgeschäft unterstütze und Verantwortung für eigene Aufgaben übernehme.',
 ]
 
 export const verfuegbarkeit = [

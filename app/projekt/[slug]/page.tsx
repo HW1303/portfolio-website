@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
     return (
       <>
         <SiteHeader />
-        <main className="w-full overflow-x-hidden bg-white">
+        <main className="raster w-full overflow-x-hidden">
           <CaseStudy />
         </main>
         <SiteFooter />
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <SiteHeader />
 
-      <main className="w-full overflow-x-hidden bg-white">
+      <main className="raster w-full overflow-x-hidden">
         {/* Kopf */}
         <section className={`${container} pt-12 pb-16 sm:pt-16`}>
           <Link

@@ -23,7 +23,12 @@ const wrap = 'mx-auto w-full max-w-[1200px] px-5 sm:px-10'
 const screen = 'flex min-h-[calc(100svh/var(--page-zoom)_-_56px)] scroll-mt-14 flex-col justify-center py-20'
 const karte = 'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
 const grauVerlauf = {
-  background: 'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
+  background: [
+    // feines Punktraster (fest am Fenster, damit es über alle Abschnitte durchläuft)
+    'radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1.4px) 0 0 / 22px 22px fixed',
+    // hellgraue Fläche, die oben und unten in Weiß ausläuft
+    'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
+  ].join(', '),
 }
 /** Einheitliches Blau für alle Projektkarten */
 const projektBlau = '#d6e6fb'
@@ -40,7 +45,7 @@ function Heading({ title, muted }: { title: string; muted: string }) {
 export default function HomePage() {
 
   return (
-    <div className="relative bg-white text-[#1d1d1f]">
+    <div className="raster relative text-[#1d1d1f]">
       <SiteHeader />
 
       <main id="top" className="overflow-x-hidden">
@@ -108,22 +113,27 @@ export default function HomePage() {
                 </div>
               </Reveal>
               <Reveal className="md:col-span-8" delay={200}>
-                <div className={`h-full p-8 sm:p-10 ${karte}`}>
-                  <div className="space-y-5 text-[18px] leading-relaxed text-[#2d2d30]">
-                    {ueberMich.map((a) => (
-                      <p key={a.slice(0, 20)}>{a}</p>
+                <div className={`flex h-full flex-col overflow-hidden ${karte}`}>
+                  <div className="flex-1 p-8 sm:p-10">
+                    <div className="space-y-5 text-[18px] leading-relaxed text-[#2d2d30]">
+                      {ueberMich.map((a) => (
+                        <p key={a.slice(0, 20)}>{a}</p>
+                      ))}
+                    </div>
+                  </div>
+                  {/* Verfügbarkeit als kompakte Zeile direkt unter dem Text */}
+                  <div className="grid grid-cols-3 divide-x divide-black/[0.06] border-t border-black/[0.06]">
+                    {verfuegbarkeit.map((v) => (
+                      <div key={v.wert} className="px-3 py-5 text-center sm:px-6">
+                        <p className="text-[clamp(20px,2.4vw,28px)] leading-none font-bold tracking-[-0.03em] text-[#1d1d1f]">
+                          {v.wert}
+                        </p>
+                        <p className="mt-2 text-[12px] leading-snug text-[#6e6e73] sm:text-[13px]">{v.label}</p>
+                      </div>
                     ))}
                   </div>
                 </div>
               </Reveal>
-              {verfuegbarkeit.map((v, i) => (
-                <Reveal key={v.wert} className="md:col-span-4" delay={300 + i * 90}>
-                  <div className={`flex h-full flex-col items-center justify-center px-6 py-8 text-center ${karte}`}>
-                    <p className="text-[44px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f]">{v.wert}</p>
-                    <p className="mt-3 text-[15px] text-[#6e6e73]">{v.label}</p>
-                  </div>
-                </Reveal>
-              ))}
             </div>
           </div>
         </section>
