@@ -117,7 +117,7 @@ export function AblaufInteraktiv() {
                     {s.titel}
                   </span>
                   <span className="mt-1 block text-[14px] leading-relaxed text-[#6e6e73]">{s.text}</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm text-[#0066cc]">
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm text-[#0071e3]">
                     Details
                     <ChevronDown
                       className={`size-4 transition-transform duration-300 ${istOffen ? 'rotate-180' : ''}`}
@@ -175,7 +175,7 @@ export function AblaufInteraktiv() {
                   <button
                     type="button"
                     onClick={() => wechseln(gezeigt - 1)}
-                    className="text-[#0066cc] hover:underline disabled:invisible"
+                    className="text-[#0071e3] hover:underline disabled:invisible"
                     disabled={gezeigt === 0}
                   >
                     ‹ {gezeigt > 0 ? stationen[gezeigt - 1].titel : ''}
@@ -183,7 +183,7 @@ export function AblaufInteraktiv() {
                   <button
                     type="button"
                     onClick={() => wechseln(gezeigt + 1)}
-                    className="text-[#0066cc] hover:underline disabled:invisible"
+                    className="text-[#0071e3] hover:underline disabled:invisible"
                     disabled={gezeigt === stationen.length - 1}
                   >
                     {gezeigt < stationen.length - 1 ? stationen[gezeigt + 1].titel : ''} ›

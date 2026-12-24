@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { getProject, projects } from '@/lib/projects'
-import { Reveal } from '@/components/entwuerfe/reveal'
+import { ScrollEinblenden } from '@/components/scroll-einblenden'
 import { SectionHeading } from '@/components/section-heading'
 import { card, cardLabel, container, grauVerlauf } from '@/lib/styles'
 import { B2BAuftragseingang } from '@/components/case-studies/b2b-auftragseingang'
@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
     return (
       <>
         <SiteHeader />
-        <main className="raster w-full overflow-x-hidden">
+        <main className="raster w-full overflow-x-clip">
           <CaseStudy />
         </main>
         <SiteFooter />
@@ -73,12 +73,12 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <SiteHeader />
 
-      <main className="raster w-full overflow-x-hidden">
+      <main className="raster w-full overflow-x-clip">
         {/* Kopf */}
         <section className={`${container} pt-12 pb-16 sm:pt-16`}>
           <Link
             href="/#projekte"
-            className="inline-flex items-center gap-1 text-sm text-[#0066cc] hover:underline"
+            className="inline-flex items-center gap-1 text-sm text-[#0071e3] hover:underline"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             Alle Projekte
@@ -114,20 +114,20 @@ export default async function ProjectPage({ params }: Props) {
         <section className="py-16 sm:py-24" style={grauVerlauf}>
           <div className={`${container} flex flex-col gap-5`}>
             {project.sections.map((section, i) => (
-              <Reveal key={section.title} delay={i * 100}>
+              <ScrollEinblenden key={section.title}>
                 <div className={`p-8 sm:p-10 ${card}`}>
                   <SectionHeading title={`${section.title}.`} />
                   <p className="mt-4 max-w-[760px] text-[17px] leading-relaxed text-[#424245]">
                     {section.text}
                   </p>
                 </div>
-              </Reveal>
+              </ScrollEinblenden>
             ))}
 
             {next.slug !== project.slug && (
               <Link
                 href={`/projekt/${next.slug}`}
-                className="mt-6 self-start text-base text-[#0066cc] hover:underline"
+                className="mt-6 self-start text-base text-[#0071e3] hover:underline"
               >
                 Nächstes Projekt: {next.title} ›
               </Link>

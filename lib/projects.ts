@@ -12,6 +12,8 @@ export type Project = {
   tags: string[]
   /** Geschätzte Lesezeit der Projektseite, z. B. 'ca. 8 Min.' */
   lesezeit: string
+  /** Fiktive Case Study oder reales Projekt (Anzeige auf der Projektkarte) */
+  art: 'fiktiv' | 'real'
   /** Hintergrundfarbe der Fläche unten in der Projektkarte */
   cardColor: string
   /** Inhaltsabschnitte der Projekt-Unterseite, in dieser Reihenfolge */
@@ -26,6 +28,7 @@ export const projects: Project[] = [
       'Anfragen über Kontaktformular und E-Mail werden automatisch ausgelesen, mit Anfragenummer, Datum und Status in einer zentralen Liste erfasst, und der Kunde erhält eine Eingangsbestätigung.',
     tags: ['n8n', 'OpenAI', 'Gmail', 'Google Sheets'],
     lesezeit: 'ca. 3 Min.',
+    art: 'fiktiv',
     cardColor: '#d6e6fb',
     // Inhalte der Unterseite stehen in components/case-studies/kundenanfragen.tsx
     sections: [],
@@ -36,7 +39,8 @@ export const projects: Project[] = [
     teaser:
       'Daten aus Stempeluhr, Einsatzplan, Materialeinkäufen und Rechnungen werden automatisch zusammengeführt und in einem Dashboard ausgewertet: Wie lief der Monat, und welche Aufträge haben sich gelohnt?',
     tags: ['Python', 'Power BI', 'Excel'],
-    lesezeit: 'ca. 8 Min.',
+    lesezeit: 'ca. 5 Min.',
+    art: 'fiktiv',
     cardColor: '#d6e6fb',
     // Inhalte der Unterseite stehen in components/case-studies/monatsreporting.tsx
     sections: [],
@@ -47,7 +51,8 @@ export const projects: Project[] = [
     teaser:
       'PDF-Bestellungen werden automatisch erfasst, passenden Angeboten zugeordnet, auf Abweichungen geprüft und je nach Ergebnis automatisiert verarbeitet oder zur Klärung übergeben.',
     tags: ['n8n', 'OpenAI', 'PostgreSQL', 'BPMN'],
-    lesezeit: 'ca. 15 Min.',
+    lesezeit: 'ca. 5 Min.',
+    art: 'fiktiv',
     cardColor: '#e8f0fb',
     sections: [
       {

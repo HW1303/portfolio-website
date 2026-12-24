@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowLeft, ImageIcon } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { ZoomableImage } from '@/components/zoomable-image'
-import { Reveal } from '@/components/entwuerfe/reveal'
+import { ScrollEinblenden } from '@/components/scroll-einblenden'
 import { card, cardLabel, container, grauVerlauf } from '@/lib/styles'
 
 // Inhalte der Case Study „Automatisierte Erfassung von Kundenanfragen“.
@@ -96,13 +96,13 @@ export function Kundenanfragen() {
     <>
       {/* Kopf: Einordnung, Titel, Kurzbeschreibung, Tags */}
       <section className={`${container} pt-12 pb-16 sm:pt-16`}>
-        <Link href="/#projekte" className="inline-flex items-center gap-1 text-sm text-[#0066cc] hover:underline">
+        <Link href="/#projekte" className="inline-flex items-center gap-1 text-sm text-[#0071e3] hover:underline">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Alle Projekte
         </Link>
 
         <p className="intro-up mt-10 text-sm font-medium text-[#6e6e73]">
-          Fiktive Case Study · Prozessautomatisierung
+          Modellprojekt · Prozessautomatisierung
         </p>
         <h1 className="intro-up mt-3 max-w-[900px] text-[clamp(36px,5vw,64px)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">
           Automatisierte Erfassung von Kundenanfragen
@@ -129,7 +129,7 @@ export function Kundenanfragen() {
 
       {/* 01 Problem & Ausgangslage */}
       <section className={section} style={grauVerlauf}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>01</p>
           <div className="mt-2">
             <SectionHeading
@@ -166,12 +166,12 @@ export function Kundenanfragen() {
           <p className="mt-5 max-w-[820px] text-[13px] leading-relaxed text-[#6e6e73]">
             Die Werte sind Modellannahmen und wurden nicht in einem realen Unternehmen gemessen.
           </p>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
       {/* 02 Lösung & Ablauf */}
       <section className={section}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>02</p>
           <div className="mt-2">
             <SectionHeading
@@ -183,7 +183,8 @@ export function Kundenanfragen() {
           {/* Ablauf als Zeitleiste: Nummer links mit Verbindungslinie, Titel und Text daneben */}
           <ol className={`mt-7 px-7 py-4 sm:px-10 sm:py-6 ${card}`}>
             {ablauf.map((schritt, i) => (
-              <Reveal as="li" key={schritt.titel} delay={i * 90}>
+              <li key={schritt.titel}>
+                <ScrollEinblenden>
                 <div className="relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 sm:gap-x-7">
                   {/* Nummer + Linie zum nächsten Schritt */}
                   <div className="relative flex flex-col items-center pt-5 sm:pt-6">
@@ -203,7 +204,8 @@ export function Kundenanfragen() {
                     <p className="text-[16px] leading-relaxed text-[#424245] md:pt-2">{schritt.text}</p>
                   </div>
                 </div>
-              </Reveal>
+              </ScrollEinblenden>
+              </li>
             ))}
           </ol>
 
@@ -225,12 +227,12 @@ export function Kundenanfragen() {
               </div>
             )}
           </div>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
       {/* 03 Ergebnis & Nutzen */}
       <section className={section} style={grauVerlauf}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>03</p>
           <div className="mt-2">
             <SectionHeading title="Ergebnis & Nutzen." size="lg" />
@@ -246,68 +248,23 @@ export function Kundenanfragen() {
           </div>
 
           <div className={`mt-5 p-7 sm:p-10 ${card}`}>
-            <p className={cardLabel}>Manueller Aufwand im Modellszenario</p>
-            <Rechnung
-              teile={[
-                { wert: '60', label: 'Anfragen / Woche' },
-                '×',
-                { wert: '5 Min.', label: 'pro Anfrage' },
-                '=',
-                { wert: '5 Std.', label: 'pro Woche' },
-                '≈',
-                { wert: '20 Std.', label: 'pro Monat' },
-              ]}
-            />
-            <p className="mt-6 text-[13px] text-[#6e6e73]">
-              60 Anfragen × 5 Min. = 300 Min. = 5 Std. pro Woche, also rund 20 Std. pro Monat
-            </p>
-          </div>
-
-          <div className={`mt-5 p-7 sm:p-10 ${card}`}>
             <p className={`max-w-[820px] ${fliesstext}`}>
-              Dieser Aufwand fällt im Standardfall weg. Unvollständige Anfragen fasst das Team weiterhin nach, die
+              Der manuelle Erfassungsaufwand von rund 20 Std. pro Monat fällt im Standardfall weg. Unvollständige Anfragen fasst das Team weiterhin nach, die
               inhaltliche Antwort bleibt manuell. Es handelt sich um ein Szenario, nicht um eine gemessene Ersparnis.
               Einführungs- und Betriebsaufwand sind nicht berücksichtigt.
             </p>
           </div>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
-      {/* 04 Einordnung */}
-      <section className={section}>
-        <Reveal className={container}>
-          <p className={cardLabel}>04</p>
-          <div className="mt-2">
-            <SectionHeading title="Einordnung." size="lg" />
-          </div>
-
-          {/* Bewusste Entscheidungen und Voraussetzungen */}
-          <div className={`mt-7 p-7 sm:p-10 ${card}`}>
-            {[
-              { label: 'Bewusste Entscheidungen', punkte: entscheidungen },
-              { label: 'Voraussetzungen', punkte: voraussetzungen },
-            ].map((gruppe, gi) => (
-              <div key={gruppe.label} className={gi > 0 ? 'mt-8 border-t border-black/[0.06] pt-8' : ''}>
-                <p className={cardLabel}>{gruppe.label}</p>
-                <ul className="mt-5 divide-y divide-black/[0.06]">
-                  {gruppe.punkte.map((e) => (
-                    <li key={e.titel} className="py-4 first:pt-0 last:pb-0">
-                      <p className={fliesstext}>
-                        <strong className="font-semibold text-[#1d1d1f]">{e.titel}:</strong> {e.text}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {/* Abschlusssatz, optisch zurückgenommen */}
-          <p className="mt-6 max-w-[820px] text-[15px] leading-relaxed text-[#6e6e73]">
+      {/* Hinweis: fiktive Case Study */}
+      <section className="pt-10 pb-16 sm:pb-24">
+        <div className={container}>
+          <p className="max-w-[820px] text-[15px] leading-relaxed text-[#6e6e73]">
             Die Case Study zeigt meine Herangehensweise an Prozessanalyse, Automatisierung und wirtschaftliche
             Bewertung anhand eines modellierten Unternehmens, nicht den Erfolg eines realen Kundenprojekts.
           </p>
-        </Reveal>
+        </div>
       </section>
     </>
   )

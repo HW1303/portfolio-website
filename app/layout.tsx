@@ -9,15 +9,28 @@ const inter = Inter({
   display: 'swap',
 })
 
+const beschreibung =
+  'Portfolio von Hauke Werner: Case Studies zu Prozessanalyse, Workflow-Automatisierung und Datenaufbereitung. BWL mit Schwerpunkt Wirtschaftsinformatik, Universität Bayreuth.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.hauke-werner.de'),
   title: 'Hauke Werner',
-  description:
-    'Portfolio von Hauke Werner. BWL-Student an der Universität Bayreuth mit Fokus auf Prozessanalyse, Prozessautomatisierung und technische Umsetzung.',
+  description: beschreibung,
+  // Vorschau beim Teilen des Links (Bild: app/opengraph-image.png)
+  openGraph: {
+    title: 'Hauke Werner – Portfolio',
+    description: beschreibung,
+    url: 'https://www.hauke-werner.de',
+    siteName: 'Hauke Werner',
+    locale: 'de_DE',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: 'Hauke Werner – Portfolio', description: beschreibung },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#e8e8ed',
+  themeColor: '#1d1d1f',
 }
 
 export default function RootLayout({

@@ -9,28 +9,25 @@ export const hero = {
   buttonProjekte: 'Projekte ansehen',
   linkUeberMich: 'Über mich ›',
   scrollHinweis: 'Zu den Projekten',
-  // nur noch von den alten Entwurfsseiten genutzt
-  buttonLebenslauf: 'Lebenslauf herunterladen',
-  linkProjekte: 'Projekte ansehen ›',
 }
 
 export const ueberMichHeading = { title: 'Über mich.', muted: 'Was mich antreibt.' }
 
-export const ueberMich = [
-  'Ich studiere BWL mit Schwerpunkt Wirtschaftsinformatik an der Universität Bayreuth und beschäftige mich nebenbei damit, wie Unternehmen mit ihren Daten und Abläufen arbeiten und wo dabei im Alltag unnötig Zeit verloren geht.',
-  'Mich reizt der Schritt vom Problem zur Lösung: einen Ablauf verstehen, die Daten dahinter zusammenführen, das Wiederkehrende automatisieren und am Ende bewerten, was es dem Unternehmen wirklich bringt.',
+/** Kurzer Steckbrief unter dem Foto (Zeilen unter dem Namen) */
+export const ueberMichSteckbrief = [
+  'BWL, Schwerpunkt Wirtschaftsinformatik',
+  'Universität Bayreuth',
 ]
 
-/** Nur noch von den alten Entwurfsseiten genutzt */
-export const verfuegbarkeit = [
-  { wert: '15 h', label: 'pro Woche im Semester' },
-  { wert: '30 h', label: 'pro Woche in der vorlesungsfreien Zeit' },
-  { wert: 'Ab sofort', label: 'verfügbar' },
+export const ueberMich = [
+  'Ich studiere BWL mit Schwerpunkt Wirtschaftsinformatik an der Universität Bayreuth. Wichtig ist mir vor allem, was über das Studium hinaus passiert: eigene Projekte, ob allein oder im Team, in denen ich zeige, wie sich Abläufe in Unternehmen wirtschaftlich verbessern lassen.',
+  'Mein Schwerpunkt liegt auf Prozessanalyse und Workflow-Automatisierung: verstehen, wie Abläufe im Alltag funktionieren, und erkennen, wo Zeit verloren geht oder Fehler entstehen, die am Ende Geld kosten.',
+  'Dazu kommt die Datenaufbereitung: Daten aus verschiedenen Quellen zusammenführen und so bereinigen, dass genau das entsteht, was gebraucht wird. Und schließlich die Visualisierung, damit man das Ergebnis auf einen Blick erfasst.',
 ]
 
 export const projekteHeading = {
   title: 'Projekte.',
-  muted: 'Fiktive Case Studies aus dem Mittelstand.',
+  muted: 'Case Studies aus dem Mittelstand.',
 }
 
 export const arbeitsbereicheHeading = {

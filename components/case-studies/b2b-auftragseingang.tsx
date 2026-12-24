@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { AlertTriangle, ArrowLeft, CheckCircle2, UserCheck } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { VideoTabs, type VideoTab } from '@/components/video-tabs'
-import { Reveal } from '@/components/entwuerfe/reveal'
+import { ScrollEinblenden } from '@/components/scroll-einblenden'
 import { card, cardLabel, container, grauVerlauf } from '@/lib/styles'
 
 // Inhalte der Case Study „Abgleich von Kundenbestellungen mit Angeboten“.
@@ -11,7 +11,7 @@ import { card, cardLabel, container, grauVerlauf } from '@/lib/styles'
 
 const section = 'scroll-mt-14 py-16 sm:py-24'
 const fliesstext = 'text-[17px] leading-relaxed text-[#424245]'
-const quellenLink = 'text-[#0066cc] hover:underline'
+const quellenLink = 'text-[#0071e3] hover:underline'
 
 const tags = ['n8n', 'OpenAI', 'PostgreSQL', 'BPMN']
 
@@ -177,13 +177,13 @@ export function B2BAuftragseingang() {
     <>
       {/* Oberer Teil – in einer Minute erfassbar */}
       <section className={`${container} pt-12 pb-16 sm:pt-16`}>
-        <Link href="/#projekte" className="inline-flex items-center gap-1 text-sm text-[#0066cc] hover:underline">
+        <Link href="/#projekte" className="inline-flex items-center gap-1 text-sm text-[#0071e3] hover:underline">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Alle Projekte
         </Link>
 
         <p className="intro-up mt-10 text-sm font-medium text-[#6e6e73]">
-          Fiktive Case Study · Prozessautomatisierung
+          Modellprojekt · Prozessautomatisierung
         </p>
         <h1 className="intro-up mt-3 max-w-[900px] text-[clamp(36px,5vw,64px)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">
           Abgleich von Kundenbestellungen mit Angeboten
@@ -210,27 +210,27 @@ export function B2BAuftragseingang() {
         {/* Kennzahlen */}
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {kennzahlen.map((k, i) => (
-            <Reveal key={k.wert} delay={i * 100}>
+            <ScrollEinblenden key={k.wert}>
               <div className={`flex h-full flex-col px-7 py-8 ${card}`}>
                 <p className="text-[clamp(26px,2.6vw,34px)] leading-tight font-bold tracking-[-0.03em]">{k.wert}</p>
                 <p className="mt-3 text-[15px] leading-snug text-[#6e6e73]">{k.label}</p>
               </div>
-            </Reveal>
+            </ScrollEinblenden>
           ))}
         </div>
 
         {/* Demo-Videos */}
-        <Reveal delay={150} className="mt-10">
+        <ScrollEinblenden className="mt-10">
           <p className={cardLabel}>Das System in der Praxis</p>
           <div className="mt-4">
             <VideoTabs tabs={demos} />
           </div>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
       {/* 01 Problem & Ausgangslage */}
       <section className={section} style={grauVerlauf}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>01</p>
           <div className="mt-2">
             <SectionHeading title="Problem & Ausgangslage." size="lg" />
@@ -274,12 +274,12 @@ export function B2BAuftragseingang() {
             Die Werte sind aus Forschung, Benchmarks und veröffentlichten Praxisfällen abgeleitete Modellannahmen und
             wurden nicht in einem konkreten Unternehmen gemessen.
           </p>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
       {/* 02 Lösung & Ablauf */}
       <section className={section}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>02</p>
           <div className="mt-2">
             <SectionHeading title="Lösung & Ablauf." size="lg" />
@@ -305,45 +305,13 @@ export function B2BAuftragseingang() {
           <div className="mt-5">
             <VideoTabs tabs={modelle} />
           </div>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
-      {/* 03 Entscheidungslogik */}
+      {/* 03 Wirtschaftliche Einordnung */}
       <section className={section} style={grauVerlauf}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>03</p>
-          <div className="mt-2">
-            <SectionHeading title="Entscheidungslogik." size="lg" />
-          </div>
-          <p className={`mt-5 max-w-[820px] ${fliesstext}`}>
-            Automatisiert wird nur, was eindeutig ist. Alles Unsichere landet bewusst beim Menschen.
-          </p>
-
-          <div className="mt-7 grid gap-5 lg:grid-cols-3">
-            {pfade.map((pfad) => {
-              const Icon = pfad.icon
-              return (
-                <div key={pfad.titel} className={`flex flex-col px-7 py-[30px] ${card}`}>
-                  <Icon className="size-7 text-[#0071e3]" aria-hidden="true" />
-                  <h3 className="mt-5 text-[20px] leading-snug font-bold tracking-tight">{pfad.titel}</h3>
-                  <p className="mt-3 text-base leading-relaxed text-[#424245]">{pfad.situation}</p>
-                  <div className="mt-auto pt-6">
-                    <div className="border-t border-black/[0.06] pt-5">
-                      <p className={cardLabel}>Systemreaktion</p>
-                      <p className="mt-2 text-base leading-relaxed font-medium">{pfad.reaktion}</p>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 04 Wirtschaftliche Einordnung */}
-      <section className={section}>
-        <Reveal className={container}>
-          <p className={cardLabel}>04</p>
           <div className="mt-2">
             <SectionHeading title="Wirtschaftliche Einordnung." size="lg" />
           </div>
@@ -389,51 +357,17 @@ export function B2BAuftragseingang() {
             </a>{' '}
             zuzüglich Arbeitgeberanteilen.
           </p>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
-      {/* 05 Einordnung */}
-      <section className={section} style={grauVerlauf}>
-        <Reveal className={container}>
-          <p className={cardLabel}>05</p>
-          <div className="mt-2">
-            <SectionHeading title="Einordnung." size="lg" />
-          </div>
-
-          <div className={`mt-7 p-7 sm:p-10 ${card}`}>
-            <p className={`max-w-[820px] ${fliesstext}`}>
-              Die Case Study zeigt meine Herangehensweise an Prozessanalyse, Automatisierung und wirtschaftliche
-              Bewertung – nicht den Erfolg eines realen Kundenprojekts. Sie war mein erster vollständiger
-              Automatisierungs-Case; künftige Projekte richte ich an realen Unternehmen und validierten
-              Prozessproblemen aus.
-            </p>
-
-            <div className="mt-8 grid gap-8 border-t border-black/[0.06] pt-8 md:grid-cols-2">
-              {[
-                { icon: CheckCircle2, titel: 'Was sie zeigt', punkte: zeigt },
-                { icon: AlertTriangle, titel: 'Was sie nicht behauptet', punkte: behauptetNicht },
-              ].map((block) => {
-                const Icon = block.icon
-                return (
-                  <div key={block.titel}>
-                    <p className="flex items-center gap-2 text-[17px] font-semibold">
-                      <Icon className="size-5 text-[#0071e3]" aria-hidden="true" />
-                      {block.titel}
-                    </p>
-                    <ul className="mt-4 space-y-2.5">
-                      {block.punkte.map((p) => (
-                        <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-[#424245]">
-                          <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[#86868b]" aria-hidden="true" />
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </Reveal>
+      {/* Hinweis: fiktive Case Study */}
+      <section className="pt-10 pb-16 sm:pb-24">
+        <div className={container}>
+          <p className="max-w-[820px] text-[15px] leading-relaxed text-[#6e6e73]">
+            Die Case Study zeigt meine Herangehensweise an Prozessanalyse, Automatisierung und wirtschaftliche
+            Bewertung anhand eines modellierten Unternehmens, nicht den Erfolg eines realen Kundenprojekts.
+          </p>
+        </div>
       </section>
     </>
   )

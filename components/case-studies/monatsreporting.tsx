@@ -5,7 +5,7 @@ import { YouTubeVideo } from '@/components/youtube-video'
 import { ZoomableImage } from '@/components/zoomable-image'
 import { AnnahmenInteraktiv } from '@/components/case-studies/annahmen-interaktiv'
 import { AblaufInteraktiv } from '@/components/case-studies/ablauf-interaktiv'
-import { Reveal } from '@/components/entwuerfe/reveal'
+import { ScrollEinblenden } from '@/components/scroll-einblenden'
 import { card, cardLabel, container, grauVerlauf } from '@/lib/styles'
 
 // Inhalte der Case Study „Monatsreporting und Nachkalkulation auf Knopfdruck“.
@@ -65,13 +65,13 @@ export function Monatsreporting() {
     <>
       {/* Kopf: Einordnung, Titel, Kurzbeschreibung, Tags */}
       <section className={`${container} pt-12 pb-16 sm:pt-16`}>
-        <Link href="/#projekte" className="inline-flex items-center gap-1 text-sm text-[#0066cc] hover:underline">
+        <Link href="/#projekte" className="inline-flex items-center gap-1 text-sm text-[#0071e3] hover:underline">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Alle Projekte
         </Link>
 
         <p className="intro-up mt-10 text-sm font-medium text-[#6e6e73]">
-          Fiktive Case Study · Controlling & Datenanalyse
+          Modellprojekt · Controlling & Datenanalyse
         </p>
         <h1 className="intro-up mt-3 max-w-[900px] text-[clamp(36px,5vw,64px)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">
           Monatsreporting und Nachkalkulation auf Knopfdruck
@@ -98,7 +98,7 @@ export function Monatsreporting() {
 
       {/* 01 Problem & Ausgangslage */}
       <section className={section} style={grauVerlauf}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>01</p>
           <div className="mt-2">
             <SectionHeading title="Problem & Ausgangslage." size="lg" />
@@ -123,12 +123,12 @@ export function Monatsreporting() {
           <p className="mt-5 max-w-[820px] text-[13px] leading-relaxed text-[#6e6e73]">
             Unternehmen und Daten sind modelliert. Die Werte wurden nicht in einem realen Unternehmen gemessen.
           </p>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
       {/* 02 Lösung & Ablauf */}
       <section className={section}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>02</p>
           <div className="mt-2">
             <SectionHeading title="Lösung & Ablauf." size="lg" />
@@ -147,12 +147,12 @@ export function Monatsreporting() {
               title="Demo: Monatsreporting und Nachkalkulation"
             />
           </div>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
       {/* 03 Ergebnis & Nutzen */}
       <section className={section} style={grauVerlauf}>
-        <Reveal className={container}>
+        <ScrollEinblenden className={container}>
           <p className={cardLabel}>03</p>
           <div className="mt-2">
             <SectionHeading title="Ergebnis & Nutzen." size="lg" />
@@ -204,37 +204,17 @@ export function Monatsreporting() {
               </p>
             </div>
           </div>
-        </Reveal>
+        </ScrollEinblenden>
       </section>
 
-      {/* 04 Einordnung */}
-      <section className={section}>
-        <Reveal className={container}>
-          <p className={cardLabel}>04</p>
-          <div className="mt-2">
-            <SectionHeading title="Einordnung." size="lg" />
-          </div>
-
-          {/* Teil 1 – Bewusste Entscheidungen */}
-          <div className={`mt-7 p-7 sm:p-10 ${card}`}>
-            <p className={cardLabel}>Bewusste Entscheidungen</p>
-            <ul className="mt-5 divide-y divide-black/[0.06]">
-              {entscheidungen.map((e) => (
-                <li key={e.titel} className="py-4 first:pt-0 last:pb-0">
-                  <p className={fliesstext}>
-                    <strong className="font-semibold text-[#1d1d1f]">{e.titel}:</strong> {e.text}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Teil 2 – Abschlusssatz, optisch zurückgenommen */}
-          <p className="mt-6 max-w-[820px] text-[15px] leading-relaxed text-[#6e6e73]">
+      {/* Hinweis: fiktive Case Study */}
+      <section className="pt-10 pb-16 sm:pb-24">
+        <div className={container}>
+          <p className="max-w-[820px] text-[15px] leading-relaxed text-[#6e6e73]">
             Die Case Study basiert auf einem modellierten Unternehmen. Sie zeigt meine Herangehensweise an
             Datenaufbereitung, Kennzahlen und wirtschaftliche Bewertung, nicht den Erfolg eines realen Kundenprojekts.
           </p>
-        </Reveal>
+        </div>
       </section>
     </>
   )

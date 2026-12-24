@@ -247,7 +247,7 @@ export function AnnahmenInteraktiv() {
                 {k.wert}
               </span>
               <span className="mt-2 text-[15px] font-medium text-[#1d1d1f]">{k.label}</span>
-              <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm text-[#0066cc]">
+              <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm text-[#0071e3]">
                 Details
                 <ChevronDown
                   className={`size-4 transition-transform duration-300 ${istOffen ? 'rotate-180' : ''}`}

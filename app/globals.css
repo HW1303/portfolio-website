@@ -96,7 +96,7 @@
   --ring: #0071e3;
 
   /* Akzent für Textlinks („Mehr erfahren ›“) */
-  --link: #0066cc;
+  --link: #0071e3;
   /* Grauer Teil zweifarbiger Überschriften */
   --heading-muted: #86868b;
   /* Weicher Kartenschatten */
@@ -368,4 +368,68 @@ html {
   background-color: #ffffff;
   background-image: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1.4px);
   background-size: 22px 22px;
+}
+
+/* ---------- HW-Logo ---------- */
+.hw-logo {
+  overflow: visible;
+}
+.hw-logo-h,
+.hw-logo-w {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.45s ease, fill 0.5s ease;
+}
+/* Einflug beim Laden: H von oben, W von unten, leicht versetzt */
+.hw-logo-h {
+  animation: hw-in-oben 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+}
+.hw-logo-w {
+  animation: hw-in-unten 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s backwards;
+}
+@keyframes hw-in-oben {
+  from {
+    opacity: 0;
+    transform: translateY(-38%) scale(0.92);
+    filter: blur(4px);
+  }
+}
+@keyframes hw-in-unten {
+  from {
+    opacity: 0;
+    transform: translateY(38%) scale(0.92);
+    filter: blur(4px);
+  }
+}
+/* Glanz: einmal nach dem Einflug ... */
+.hw-logo-glanz-start {
+  animation: hw-glanz 0.9s ease-in-out 1.1s backwards;
+}
+@keyframes hw-glanz {
+  to {
+    translate: 210px 0;
+  }
+}
+/* ... und bei jedem Hovern (beim Verlassen springt er unsichtbar zurück) */
+.hw-logo-glanz {
+  transition: translate 0s;
+}
+.hw-logo-link:hover .hw-logo-glanz {
+  translate: 210px 0;
+  transition: translate 0.75s ease-in-out;
+}
+/* Hover: Teile ziehen sich leicht auseinander, das Blau leuchtet auf */
+.hw-logo-link:hover .hw-logo-h {
+  transform: translateX(-6%);
+}
+.hw-logo-link:hover .hw-logo-w {
+  transform: translateX(6%);
+  filter: drop-shadow(0 0 6px rgba(0, 113, 227, 0.45));
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-logo-h,
+  .hw-logo-w,
+  .hw-logo-glanz-start {
+    animation: none !important;
+  }
 }

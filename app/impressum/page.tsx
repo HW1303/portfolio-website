@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { card, grauVerlauf } from '@/lib/styles'
+import { cardStatisch as card, grauVerlauf } from '@/lib/styles'
 
 export default function ImpressumPage() {
   return (
@@ -13,7 +13,7 @@ export default function ImpressumPage() {
         <div className="mx-auto w-full max-w-[920px] px-5 pt-12 pb-20 sm:px-10 sm:pt-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-sm text-[#0066cc] hover:underline"
+            className="inline-flex items-center gap-1 text-sm text-[#0071e3] hover:underline"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             Zurück zur Startseite
@@ -34,7 +34,7 @@ export default function ImpressumPage() {
                 <br />
                 Jakobstraße 39B
                 <br />
-                95447, Bayreuth
+                95447 Bayreuth
               </p>
             </section>
 
@@ -45,7 +45,7 @@ export default function ImpressumPage() {
                 E-Mail:{' '}
                 <a
                   href="mailto:kontakt@hauke-werner.de"
-                  className="text-[#0066cc] hover:underline"
+                  className="text-[#0071e3] hover:underline"
                 >
                   kontakt@hauke-werner.de
                 </a>
@@ -53,7 +53,7 @@ export default function ImpressumPage() {
                 Telefon:{' '}
                 <a
                   href="tel:+491794178724"
-                  className="text-[#0066cc] hover:underline"
+                  className="text-[#0071e3] hover:underline"
                 >
                   +49 179 4178724
                 </a>

@@ -3,8 +3,12 @@
 /** Inhaltsbreite und Seitenabstand */
 export const container = 'mx-auto w-full max-w-[1200px] px-5 sm:px-10'
 
-/** Weiße Karte mit runden Ecken, feinem Rand und weichem Schatten */
+/** Weiße Karte mit runden Ecken, feinem Rand und weichem Schatten; beim Hovern leicht wachsen mit blauem Schatten (wie auf der Startseite) */
 export const card =
+  'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] transition-all duration-500 hover:scale-[1.01] hover:shadow-[0_24px_60px_-12px_rgba(0,113,227,0.22)]'
+
+/** Wie card, aber ohne Hover-Effekt (für lange Textseiten wie Impressum und Datenschutz) */
+export const cardStatisch =
   'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
 
 /** Hellgrauer Abschnitt mit weichem Übergang ins Weiß oben und unten (als style-Prop) */
