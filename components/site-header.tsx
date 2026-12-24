@@ -72,7 +72,7 @@ export function SiteHeader() {
       {/* Handy: Dropdown */}
       <div
         id="mobil-menue"
-        className={`grid overflow-hidden border-white/10 bg-[#1d1d1f] transition-[grid-template-rows,border-color] duration-300 ease-out md:hidden ${
+        className={`absolute inset-x-0 top-14 grid overflow-hidden border-white/10 bg-[#1d1d1f] shadow-[0_16px_30px_-12px_rgba(0,0,0,0.4)] transition-[grid-template-rows,border-color] duration-300 ease-out md:hidden ${
           offen ? 'grid-rows-[1fr] border-t' : 'grid-rows-[0fr] border-transparent'
         }`}
       >

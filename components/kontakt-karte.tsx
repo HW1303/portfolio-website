@@ -21,6 +21,7 @@ export function KontaktKarte({ children, hervorheben = false }: { children: Reac
   return (
     <div
       id={hervorheben ? 'kontakt-karte' : undefined}
+      data-scroll-ziel
       className={`group relative mx-auto max-w-[920px] overflow-hidden rounded-[28px] border bg-white transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
         aktiv
           ? 'scale-[1.03] border-[#0071e3]/25 shadow-[0_28px_70px_-14px_rgba(0,113,227,0.34)] hover:scale-[1.05]'

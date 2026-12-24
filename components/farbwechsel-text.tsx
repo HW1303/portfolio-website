@@ -24,10 +24,11 @@ export function FarbwechselText({ children }: { children: ReactNode }) {
         const r = abschnitt.getBoundingClientRect()
         const h = window.innerHeight
         const mitte = h / 2
-        const rand = h * 0.4 // Übergangszone, in der die Farbe wechselt
+        const innen = h * 0.25 // so weit innerhalb des Abschnitts ist der Text schon voll blau
+        const rand = h * 0.375 // Übergangszone davor und danach, in der die Farbe wechselt
         // Bereich, in dem die Bildmitte liegen muss, damit der Text voll blau ist
-        let von = r.top + rand
-        let bis = r.bottom - rand
+        let von = r.top + innen
+        let bis = r.bottom - innen
         if (von > bis) von = bis = (r.top + r.bottom) / 2
         const abstand = mitte < von ? von - mitte : mitte > bis ? mitte - bis : 0
         setT(Math.max(0, Math.min(1, 1 - abstand / rand)))
