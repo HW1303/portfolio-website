@@ -10,6 +10,15 @@ const AUSLAUF_DESKTOP = 80
 const AUSLAUF_MOBIL = 40
 
 /**
+ * Verhältnis zwischen sichtbarer Größe und Layout-Größe.
+ * Auf großen Bildschirmen ist die Seite per CSS-Zoom vergrößert; Messwerte (getBoundingClientRect)
+ * sind dann vergrößert, die Linie wird aber in normalen Seiten-Einheiten gezeichnet.
+ */
+function zoomFaktor(el: HTMLElement, r: DOMRect) {
+  return el.offsetWidth > 0 ? r.width / el.offsetWidth : 1
+}
+
+/**
  * Ein Wegstück von (x1, y1) nach (x2, y2): senkrecht runter, waagrecht rüber, senkrecht runter,
  * mit abgerundeten Ecken – wie in einem Prozessdiagramm.
  */
@@ -49,12 +58,13 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
     const c = containerRef.current
     if (!c) return
     const cr = c.getBoundingClientRect()
+    const z = zoomFaktor(c, cr)
     const desktop = window.matchMedia('(min-width: 768px)').matches
     const karten = kartenRefs.current
       .filter((k): k is HTMLDivElement => !!k)
       .map((k) => {
         const r = k.getBoundingClientRect()
-        return { x: r.left - cr.left + r.width / 2, oben: r.top - cr.top, unten: r.bottom - cr.top }
+        return { x: (r.left - cr.left + r.width / 2) / z, oben: (r.top - cr.top) / z, unten: (r.bottom - cr.top) / z }
       })
     if (!karten.length) return
 
@@ -68,17 +78,16 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
     // Auslauf: zur Mitte und bis an die Oberkante der Kontaktkarte (falls vorhanden)
     const letzte = karten[karten.length - 1]
     const kontakt = document.getElementById('kontakt-karte')
-    const ende = kontakt
-      ? kontakt.getBoundingClientRect().top - cr.top
-      : cr.height + (desktop ? AUSLAUF_DESKTOP : AUSLAUF_MOBIL)
-    const zielX = kontakt ? kontakt.getBoundingClientRect().left - cr.left + kontakt.offsetWidth / 2 : cr.width / 2
+    const kr = kontakt?.getBoundingClientRect()
+    const ende = kr ? (kr.top - cr.top) / z : c.offsetHeight + (desktop ? AUSLAUF_DESKTOP : AUSLAUF_MOBIL)
+    const zielX = kr ? (kr.left - cr.left + kr.width / 2) / z : c.offsetWidth / 2
     // liegt das Ziel fast genau unter der letzten Karte, gerade durchziehen (kein kleiner Knick)
     const endX = Math.abs(zielX - letzte.x) < 12 ? letzte.x : zielX
     d += ' ' + stufe(letzte.x, letzte.unten, endX, ende, letzte.unten + (ende - letzte.unten) * 0.35)
 
     setPfad(d)
     setEnde({ x: endX, y: ende })
-    setBox({ breite: cr.width, hoehe: ende })
+    setBox({ breite: c.offsetWidth, hoehe: ende })
   }, [])
 
   // Fortschritt der blauen Linie aus der Scrollposition bestimmen
@@ -87,7 +96,8 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
     const p = pfadRef.current
     if (!c || !p) return
     const cr = c.getBoundingClientRect()
-    const zielY = window.innerHeight * 0.65 - cr.top // Stelle, bis zu der gefüllt wird
+    const z = zoomFaktor(c, cr)
+    const zielY = (window.innerHeight * 0.65 - cr.top) / z // Stelle, bis zu der gefüllt wird (in Seiten-Einheiten)
     const laenge = p.getTotalLength()
     if (!laenge) return
     // Punkt auf der Linie mit dieser Höhe suchen (Linie läuft nur nach unten)
@@ -100,7 +110,7 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
     }
     const f = zielY <= 0 ? 0 : lo / laenge
     setFortschritt(f)
-    setErreicht(kartenRefs.current.map((k) => (k ? k.getBoundingClientRect().top - cr.top <= zielY : false)))
+    setErreicht(kartenRefs.current.map((k) => (k ? (k.getBoundingClientRect().top - cr.top) / z <= zielY : false)))
     // Kontaktkarte informieren, ob die Linie bei ihr angekommen ist
     const angekommen = f > 0.995
     if (angekommen !== angekommenRef.current) {

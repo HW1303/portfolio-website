@@ -18,8 +18,9 @@ export function SiteFooter({ prozessEnde = false }: { prozessEnde?: boolean }) {
     <footer id="kontakt" className="raster scroll-mt-14">
       {/* Kontakt */}
       <div className="relative mx-auto w-full max-w-[1200px] px-5 pt-24 pb-32 sm:px-10 sm:pb-40">
-        <ScrollEinblenden verschieben={false}>
-          <KontaktKarte hervorheben={prozessEnde}>
+        {/* Karte selbst sofort deckend (die Linie scheint nicht durch), nur der Inhalt blendet ein */}
+        <KontaktKarte hervorheben={prozessEnde}>
+          <ScrollEinblenden verschieben={false}>
             <div className="px-8 pt-10 pb-8 text-center sm:px-12">
               <h2 className="text-[clamp(36px,5vw,56px)] leading-none font-bold tracking-[-0.04em]">
                 {kontakt.titel}
@@ -56,8 +57,8 @@ export function SiteFooter({ prozessEnde = false }: { prozessEnde?: boolean }) {
                 </div>
               </div>
             </div>
-          </KontaktKarte>
-        </ScrollEinblenden>
+          </ScrollEinblenden>
+        </KontaktKarte>
       </div>
 
       {/* Dunkle Fußzeile */}
