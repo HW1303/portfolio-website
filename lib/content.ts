@@ -2,7 +2,7 @@
 // Startseite und alle Design-Entwürfe lesen ihre Inhalte aus dieser Datei.
 
 export const hero = {
-  kicker: 'BWL-Student · Universität Bayreuth · Prozesse, Daten & Automatisierung',
+  kicker: 'BWL-Student · Universität Bayreuth · Prozessanalyse & Automatisierung',
   titel: 'Hauke Werner',
   untertitel:
     'Abläufe im Unternehmen mit Daten und Automatisierung vereinfachen, gezeigt an eigenen Projekten.',

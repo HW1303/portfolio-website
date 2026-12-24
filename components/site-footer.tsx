@@ -70,7 +70,7 @@ export function SiteFooter({ prozessEnde = false }: { prozessEnde?: boolean }) {
                 <LogoHW variante="hell" className="h-10 w-auto" />
               </Link>
               <p className="mt-3 text-[17px] font-semibold tracking-tight text-white">Hauke Werner</p>
-              <p className="mt-1">Prozesse, Daten &amp; Automatisierung · Bayreuth</p>
+              <p className="mt-1">Prozessanalyse &amp; Automatisierung · Bayreuth</p>
             </div>
             <div className="flex flex-col gap-2 md:items-center">
               <div className="flex flex-col gap-2">
