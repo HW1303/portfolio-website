@@ -41,6 +41,8 @@ export default function RootLayout({
   return (
     <html
       lang="de"
+      // weiches Scrollen zu Abschnitten (z. B. „Projekte ansehen“), aber nicht beim Seitenwechsel
+      data-scroll-behavior="smooth"
       className={`light ${inter.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
