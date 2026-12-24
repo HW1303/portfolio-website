@@ -152,7 +152,18 @@ export default function HomePage() {
               {/* Text direkt auf der Seite, Absatz für Absatz eingeblendet */}
               <div className="md:col-span-8">
                 <div className="max-w-[62ch] text-[clamp(18px,1.5vw,21px)] leading-[1.7] font-medium">
-                  <ScrollAbsaetze absaetze={ueberMich} />
+                  {/* Handy: viele kurze Absätze; Laptop: je zwei zu einem Absatz zusammengefasst */}
+                  <div className="md:hidden">
+                    <ScrollAbsaetze absaetze={ueberMich} />
+                  </div>
+                  <div className="hidden md:block">
+                    <ScrollAbsaetze
+                      absaetze={ueberMich.reduce<string[]>(
+                        (gruppen, satz, i) => (i % 2 === 0 ? [...gruppen, satz] : [...gruppen.slice(0, -1), `${gruppen[gruppen.length - 1]} ${satz}`]),
+                        [],
+                      )}
+                    />
+                  </div>
                 </div>
 
               </div>
