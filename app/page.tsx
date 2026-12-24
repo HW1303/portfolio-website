@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { ArbeitsweisePfad } from '@/components/arbeitsweise-pfad'
 import { ScrollAbsaetze } from '@/components/scroll-absaetze'
 import { ScrollEinblenden } from '@/components/scroll-einblenden'
+import { FarbwechselText } from '@/components/farbwechsel-text'
 import { projects } from '@/lib/projects'
 import {
   arbeitsbereiche,
@@ -26,8 +27,8 @@ const screen = 'flex min-h-[calc(100svh/var(--page-zoom)_-_56px)] scroll-mt-14 f
 const karte = 'rounded-[28px] border border-black/[0.04] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
 const grauVerlauf = {
   background: [
-    // feines Punktraster
-    'radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1.4px) 0 0 / 22px 22px',
+    // feines Linienraster
+    `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 .5H32M.5 0V32' stroke='rgba(0,0,0,0.035)' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 32px 32px`,
     // hellgraue Fläche, die oben und unten in Weiß ausläuft
     'linear-gradient(to bottom, #ffffff 0%, #e8e8ed 18%, #e8e8ed 82%, #ffffff 100%)',
   ].join(', '),
@@ -39,7 +40,7 @@ const projektBlau = '#d6e6fb'
 function Heading({ title, muted }: { title: string; muted: string }) {
   return (
     <h2 className="text-[clamp(22px,2.2vw,28px)] leading-tight font-bold tracking-[-0.02em]">
-      {title} <span className="text-[#86868b]">{muted}</span>
+      {title} <FarbwechselText>{muted}</FarbwechselText>
     </h2>
   )
 }
