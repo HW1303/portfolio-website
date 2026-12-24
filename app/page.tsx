@@ -53,33 +53,34 @@ export default function HomePage() {
       <main id="top" className="overflow-x-clip">
         {/* Hero */}
         <section className="relative flex min-h-[calc(100svh/var(--page-zoom)_-_56px)] flex-col items-center justify-center px-5 text-center">
-          <p className="intro-up inline-flex items-center gap-2.5 text-sm font-medium text-[#6e6e73]">
-            <span className="soft-pulse size-2 rounded-full bg-[#0071e3]" aria-hidden="true" />
+          <p className="intro-up max-w-[340px] text-[13px] leading-snug font-medium text-[#6e6e73] sm:max-w-none sm:text-sm">
+            {/* Punkt sitzt direkt vor dem Text, auch wenn die Zeile umbricht */}
+            <span className="soft-pulse mr-2 inline-block size-2 rounded-full bg-[#0071e3] align-middle" aria-hidden="true" />
             {hero.kicker}
           </p>
           <h1
-            className="intro-up mt-5 text-[clamp(52px,8.5vw,112px)] leading-[0.95] font-bold tracking-[-0.05em]"
+            className="intro-up mt-5 text-[clamp(40px,8.5vw,112px)] leading-[0.95] font-bold tracking-[-0.05em]"
             style={{ animationDelay: '120ms' }}
           >
             {hero.titel}
           </h1>
           <p
-            className="intro-up mx-auto mt-6 max-w-[600px] text-[clamp(18px,1.6vw,21px)] leading-[1.45] text-[#6e6e73]"
+            className="intro-up mx-auto mt-5 max-w-[340px] text-[clamp(16px,1.6vw,21px)] leading-[1.45] text-[#6e6e73] sm:mt-6 sm:max-w-[600px]"
             style={{ animationDelay: '260ms' }}
           >
             {hero.untertitel}
           </p>
           <div
-            className="intro-up mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3"
+            className="intro-up mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-9 sm:gap-x-7"
             style={{ animationDelay: '400ms' }}
           >
             <a
               href="#projekte"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3.5 text-base font-medium text-white transition-all hover:scale-[1.03] hover:bg-[#0077ed]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-[15px] font-medium text-white sm:px-6 sm:py-3.5 sm:text-base transition-all hover:scale-[1.03] hover:bg-[#0077ed]"
             >
               {hero.buttonProjekte}
             </a>
-            <a href="#ueber-mich" className="text-base text-[#0071e3] hover:underline">
+            <a href="#ueber-mich" className="text-[15px] text-[#0071e3] hover:underline sm:text-base">
               {hero.linkUeberMich}
             </a>
           </div>
@@ -98,20 +99,20 @@ export default function HomePage() {
                     key={p.slug}
                     data-card
                     href={`/projekt/${p.slug}`}
-                    className={`group flex min-h-[420px] w-[340px] max-w-[82vw] shrink-0 snap-start flex-col overflow-hidden ${karte} transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_-12px_rgba(0,113,227,0.22)] sm:w-[360px]`}
+                    className={`group flex min-h-[380px] w-[280px] max-w-[78vw] shrink-0 snap-start sm:min-h-[420px] flex-col overflow-hidden ${karte} transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_-12px_rgba(0,113,227,0.22)] active:scale-[0.97] active:duration-150 sm:w-[360px]`}
                   >
                     <div
-                      className="flex h-28 items-end justify-between px-7 pb-4"
+                      className="flex h-24 items-end justify-between px-6 pb-4 sm:h-28 sm:px-7"
                       style={{ background: `linear-gradient(135deg, ${projektBlau}, rgba(255,255,255,0))` }}
                     >
-                      <span className="text-[44px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f]/15 transition-colors duration-500 group-hover:text-[#0071e3]">
+                      <span className="text-[38px] leading-none font-bold tracking-[-0.04em] text-[#1d1d1f]/15 transition-colors duration-500 group-hover:text-[#0071e3] sm:text-[44px] [@media(hover:none)]:text-[#0071e3]">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span className="flex size-10 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-500 group-hover:rotate-45 group-hover:bg-[#0071e3] group-hover:text-white">
+                      <span className="flex size-9 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-500 group-hover:rotate-45 group-hover:bg-[#0071e3] group-hover:text-white sm:size-10 [@media(hover:none)]:bg-[#0071e3] [@media(hover:none)]:text-white">
                         <ArrowUpRight className="size-5" aria-hidden="true" />
                       </span>
                     </div>
-                    <div className="flex flex-1 flex-col px-7 pt-4 pb-7">
+                    <div className="flex flex-1 flex-col px-6 pt-4 pb-6 sm:px-7 sm:pb-7">
                       <p className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#6e6e73]">
                         <Clock className="size-3.5" aria-hidden="true" />
                         {p.lesezeit} Lesezeit
@@ -119,13 +120,13 @@ export default function HomePage() {
                       {/* Kennzeichnung: fiktive Case Study oder reales Projekt */}
                       <span
                         className={`mt-2 inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] uppercase ${
-                          p.art === 'real' ? 'bg-[#0071e3] text-white' : 'bg-[#e8e8ed] text-[#6e6e73]'
+                          p.art === 'real' ? 'bg-[#0071e3] text-white' : 'bg-[#e8e8ed] text-[#6e6e73] [@media(hover:none)]:bg-[#0071e3]/10 [@media(hover:none)]:text-[#0071e3]'
                         }`}
                       >
                         {p.art === 'real' ? 'Praxisprojekt' : 'Modellprojekt'}
                       </span>
-                      <h3 className="mt-2 text-[23px] leading-tight font-bold tracking-tight">{p.title}</h3>
-                      <p className="mt-3 text-[15px] leading-relaxed text-[#424245]">{p.teaser}</p>
+                      <h3 className="mt-2 text-[20px] leading-tight font-bold tracking-tight sm:text-[23px]">{p.title}</h3>
+                      <p className="mt-3 text-[14px] leading-relaxed text-[#424245] sm:text-[15px]">{p.teaser}</p>
                       <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
                         {p.tags.map((t) => (
                           <span key={t} className="rounded-full bg-[#e8e8ed] px-3 py-1 text-[12px] font-medium">

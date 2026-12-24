@@ -401,12 +401,18 @@ html {
     filter: blur(4px);
   }
 }
-/* Glanz: einmal nach dem Einflug ... */
+/* Glanz: nach dem Einflug und danach alle 10 Sekunden einmal ... */
 .hw-logo-glanz-start {
-  animation: hw-glanz 0.9s ease-in-out 1.1s backwards;
+  animation: hw-glanz 10s ease-in-out 1.1s infinite backwards;
 }
 @keyframes hw-glanz {
-  to {
+  0% {
+    translate: 0 0;
+  }
+  9% {
+    translate: 210px 0;
+  }
+  100% {
     translate: 210px 0;
   }
 }

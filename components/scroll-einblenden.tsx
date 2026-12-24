@@ -29,10 +29,10 @@ export function ScrollEinblenden({
         if (!el) return
         const h = window.innerHeight
         const r = el.getBoundingClientRect()
-        // Bezugspunkt: Mitte des Elements, höchstens aber 300 px unter seiner Oberkante (für hohe Elemente wie das Foto)
-        const punkt = r.top + Math.min(r.height / 2, 300)
-        // ab 95 % Bildhöhe beginnt das Einblenden, bei 45 % ist alles voll da
-        const p = (h * 0.95 - punkt) / (h * 0.5)
+        // Bezugspunkt: knapp unter der Oberkante des Elements (höchstens 120 px), damit es früh sichtbar wird
+        const punkt = r.top + Math.min(r.height / 2, 120)
+        // Einblenden beginnt, sobald das Element unten ins Bild kommt, und ist bei 75 % Bildhöhe abgeschlossen
+        const p = (h * 1.0 - punkt) / (h * 0.25)
         // nie wieder kleiner werden: was einmal sichtbar war, bleibt stehen
         setStufe((alt) => Math.max(alt, Math.max(0, Math.min(1, p))))
       })

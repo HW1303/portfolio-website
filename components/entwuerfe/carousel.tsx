@@ -49,7 +49,7 @@ export function Carousel({ children, label }: { children: ReactNode; label: stri
         role="region"
         aria-label={label}
         tabIndex={0}
-        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pt-8 pb-10 sm:-mx-10 sm:px-10"
+        className="no-scrollbar -mx-5 flex scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pt-8 pb-10 sm:-mx-10 sm:scroll-px-10 sm:px-10"
       >
         {children}
       </div>

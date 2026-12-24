@@ -65,14 +65,15 @@ export function SiteFooter({ prozessEnde = false }: { prozessEnde?: boolean }) {
         <div className="w-full px-5 pt-10 pb-6 sm:px-10">
           {/* Vier gleich breite Spalten, damit die Breite gleichmäßig gefüllt ist */}
           <div className="grid grid-cols-2 gap-x-8 gap-y-8 text-[14px] md:grid-cols-4">
-            <div className="col-span-2 md:col-span-1">
+            <div className="order-1 col-span-2 md:order-none md:col-span-1">
               <Link href="/" aria-label="Hauke Werner – zur Startseite" className="hw-logo-link inline-flex">
                 <LogoHW variante="hell" className="h-10 w-auto" />
               </Link>
               <p className="mt-3 text-[17px] font-semibold tracking-tight text-white">Hauke Werner</p>
               <p className="mt-1">Prozessanalyse &amp; Automatisierung · Bayreuth</p>
             </div>
-            <div className="flex flex-col gap-2 md:items-center">
+            {/* Handy: Kontakt in voller Breite zuerst, darunter Seite und Rechtliches nebeneinander */}
+            <div className="order-3 flex flex-col gap-2 md:order-none md:items-center">
               <div className="flex flex-col gap-2">
                 <p className={spaltenTitel}>Seite</p>
                 <Link href="/#projekte" className="transition-colors hover:text-white">
@@ -86,10 +87,10 @@ export function SiteFooter({ prozessEnde = false }: { prozessEnde?: boolean }) {
                 </Link>
               </div>
             </div>
-            <div className="flex flex-col gap-2 md:items-center">
+            <div className="order-2 col-span-2 flex flex-col gap-2 md:order-none md:col-span-1 md:items-center">
               <div className="flex flex-col gap-2">
                 <p className={spaltenTitel}>Kontakt</p>
-                <a href={`mailto:${kontakt.email}`} className="break-all transition-colors hover:text-white">
+                <a href={`mailto:${kontakt.email}`} className="transition-colors hover:text-white">
                   {kontakt.email}
                 </a>
                 <a href={kontakt.telefonLink} className="transition-colors hover:text-white">
@@ -97,7 +98,7 @@ export function SiteFooter({ prozessEnde = false }: { prozessEnde?: boolean }) {
                 </a>
               </div>
             </div>
-            <div className="flex flex-col gap-2 md:items-end">
+            <div className="order-4 flex flex-col gap-2 md:order-none md:items-end">
               <div className="flex flex-col gap-2">
                 <p className={spaltenTitel}>Rechtliches</p>
                 <Link href="/impressum" className="transition-colors hover:text-white">

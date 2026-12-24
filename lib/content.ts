@@ -20,9 +20,12 @@ export const ueberMichSteckbrief = [
 ]
 
 export const ueberMich = [
-  'Ich studiere BWL mit Schwerpunkt Wirtschaftsinformatik an der Universität Bayreuth. Wichtig ist mir vor allem, was über das Studium hinaus passiert: eigene Projekte, ob allein oder im Team, in denen ich zeige, wie sich Abläufe in Unternehmen wirtschaftlich verbessern lassen.',
-  'Mein Schwerpunkt liegt auf Prozessanalyse und Workflow-Automatisierung: verstehen, wie Abläufe im Alltag funktionieren, und erkennen, wo Zeit verloren geht oder Fehler entstehen, die am Ende Geld kosten.',
-  'Dazu kommt die Datenaufbereitung: Daten aus verschiedenen Quellen zusammenführen und so bereinigen, dass genau das entsteht, was gebraucht wird. Und schließlich die Visualisierung, damit man das Ergebnis auf einen Blick erfasst.',
+  'Ich studiere BWL mit Schwerpunkt Wirtschaftsinformatik an der Universität Bayreuth.',
+  'Wichtig ist mir vor allem, was über das Studium hinaus passiert: eigene Projekte, ob allein oder im Team, in denen ich zeige, wie sich Abläufe in Unternehmen wirtschaftlich verbessern lassen.',
+  'Mein Schwerpunkt liegt auf Prozessanalyse und Workflow-Automatisierung.',
+  'Ich will verstehen, wie Abläufe im Alltag funktionieren, und erkennen, wo Zeit verloren geht oder Fehler entstehen, die am Ende Geld kosten.',
+  'Dazu kommt die Datenaufbereitung: Daten aus verschiedenen Quellen zusammenführen und so bereinigen, dass genau das entsteht, was gebraucht wird.',
+  'Und schließlich die Visualisierung, damit man das Ergebnis auf einen Blick erfasst.',
 ]
 
 export const projekteHeading = {

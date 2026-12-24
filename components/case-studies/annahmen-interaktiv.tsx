@@ -1,12 +1,13 @@
 'use client'
 
 import Image from 'next/image'
-import { useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, ImageIcon } from 'lucide-react'
 import { card, cardLabel } from '@/lib/styles'
 
 // Interaktive Kacheln „Annahmen für das Modellszenario“ (Monatsreporting & Nachkalkulation).
-// Klick auf eine Kachel klappt darunter einen Detailbereich auf; immer nur einer ist offen.
+// Klick auf eine Kachel klappt einen Detailbereich auf; immer nur einer ist offen.
+// Handy: direkt unter der angeklickten Kachel. Laptop: unter der Kachelreihe.
 
 /** Bild der Stempeluhr-Daten: Datei nach public/projekte/ legen und Pfad eintragen, sonst Platzhalter */
 const STEMPELUHR_BILD: string | null = '/stempeluhr.png'
@@ -223,13 +224,59 @@ export function AnnahmenInteraktiv() {
   }
 
   const aktiv = kacheln.find((k) => k.id === gezeigt) ?? kacheln[0]
+  const aktivIndex = kacheln.indexOf(aktiv)
   const Detail = aktiv.detail
   const panelId = `${uid}-details`
+
+  // Nach dem Aufklappen sanft so weit scrollen, dass der Detailbereich sichtbar ist
+  const mobilRef = useRef<HTMLDivElement | null>(null)
+  const desktopRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (offen === null) return
+    const t = setTimeout(() => {
+      const el = [mobilRef.current, desktopRef.current].find((e) => e && e.offsetParent !== null)
+      el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    }, 320)
+    return () => clearTimeout(t)
+  }, [offen])
+
+  // Detailbereich: weiches Auf- und Zuklappen über grid-template-rows
+  function panel(variante: 'mobil' | 'desktop') {
+    const mobil = variante === 'mobil'
+    return (
+      <div
+        ref={mobil ? mobilRef : desktopRef}
+        id={mobil ? `${panelId}-mobil` : panelId}
+        role="region"
+        aria-labelledby={`${uid}-${aktiv.id}`}
+        aria-hidden={offen === null}
+        style={mobil ? { order: aktivIndex * 2 + 1 } : undefined}
+        className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${
+          mobil ? 'md:hidden' : 'hidden md:grid'
+        } ${
+          offen
+            ? `${mobil ? '' : 'mt-5'} grid-rows-[1fr] opacity-100`
+            : `${mobil ? '-mt-5' : 'mt-0'} grid-rows-[0fr] opacity-0`
+        }`}
+      >
+        <div className="-mx-6 min-h-0 overflow-hidden" inert={offen === null}>
+          {/* Innenabstand, damit der Kartenschatten nicht abgeschnitten wird */}
+          <div className="px-6 pb-6">
+            <div className={`p-7 sm:p-10 ${card}`}>
+              <div key={aktiv.id} className="animate-in fade-in duration-300">
+                <Detail />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div>
       <div className="grid gap-5 md:grid-cols-3">
-        {kacheln.map((k) => {
+        {kacheln.map((k, i) => {
           const istOffen = offen === k.id
           return (
             <button
@@ -239,7 +286,8 @@ export function AnnahmenInteraktiv() {
               aria-expanded={istOffen}
               aria-controls={panelId}
               onClick={() => toggle(k.id)}
-              className={`group flex h-full flex-col px-7 py-[30px] text-left transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_-12px_rgba(0,113,227,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3] ${card} ${
+              style={{ order: i * 2 }}
+              className={`group flex h-full flex-col px-7 py-[30px] text-left transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_-12px_rgba(0,113,227,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3] active:scale-[0.98] ${card} ${
                 istOffen ? 'border-[#0071e3]/40 shadow-[0_8px_30px_rgba(0,113,227,0.12)]' : ''
               }`}
             >
@@ -257,29 +305,12 @@ export function AnnahmenInteraktiv() {
             </button>
           )
         })}
+        {/* Handy: Detailbereich direkt unter der angeklickten Kachel */}
+        {panel('mobil')}
       </div>
 
-      {/* Detailbereich: weiches Auf- und Zuklappen über grid-template-rows */}
-      <div
-        id={panelId}
-        role="region"
-        aria-labelledby={`${uid}-${aktiv.id}`}
-        aria-hidden={offen === null}
-        className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${
-          offen ? 'mt-5 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0'
-        }`}
-      >
-        <div className="-mx-6 min-h-0 overflow-hidden" inert={offen === null}>
-          {/* Innenabstand, damit der Kartenschatten nicht abgeschnitten wird */}
-          <div className="px-6 pb-6">
-            <div className={`p-7 sm:p-10 ${card}`}>
-              <div key={aktiv.id} className="animate-in fade-in duration-300">
-                <Detail />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Laptop: Detailbereich unter der Kachelreihe */}
+      {panel('desktop')}
     </div>
   )
 }

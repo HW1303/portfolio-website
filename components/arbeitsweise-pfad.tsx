@@ -15,7 +15,7 @@ const AUSLAUF_MOBIL = 40
  */
 function stufe(x1: number, y1: number, x2: number, y2: number, ym: number) {
   const dx = x2 - x1
-  if (Math.abs(dx) < 1) return `L ${x2} ${y2}`
+  if (Math.abs(dx) < 12) return `L ${x1} ${y2}`
   const sx = Math.sign(dx)
   const r = Math.max(0, Math.min(28, Math.abs(dx) / 2, ym - y1, y2 - ym))
   return [
@@ -72,10 +72,12 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
       ? kontakt.getBoundingClientRect().top - cr.top
       : cr.height + (desktop ? AUSLAUF_DESKTOP : AUSLAUF_MOBIL)
     const zielX = kontakt ? kontakt.getBoundingClientRect().left - cr.left + kontakt.offsetWidth / 2 : cr.width / 2
-    d += ' ' + stufe(letzte.x, letzte.unten, zielX, ende, letzte.unten + (ende - letzte.unten) * 0.35)
+    // liegt das Ziel fast genau unter der letzten Karte, gerade durchziehen (kein kleiner Knick)
+    const endX = Math.abs(zielX - letzte.x) < 12 ? letzte.x : zielX
+    d += ' ' + stufe(letzte.x, letzte.unten, endX, ende, letzte.unten + (ende - letzte.unten) * 0.35)
 
     setPfad(d)
-    setEnde({ x: zielX, y: ende })
+    setEnde({ x: endX, y: ende })
     setBox({ breite: cr.width, hoehe: ende })
   }, [])
 
@@ -178,12 +180,13 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
           const ok = erreicht[i]
           return (
             <li key={s.nummer} className={`w-full md:w-[56%] ${i % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'}`}>
-              <ScrollEinblenden verschieben={false}>
+              {/* Kachel selbst ist sofort deckend (die Linie scheint nicht durch), nur der Inhalt blendet ein */}
+              <div>
                 <div
                   ref={(el) => {
                     kartenRefs.current[i] = el
                   }}
-                  className={`prozess-karte group relative flex gap-6 overflow-hidden rounded-[28px] border bg-white p-7 text-left transition-all duration-500 duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] sm:p-8 ${
+                  className={`prozess-karte group relative overflow-hidden rounded-[28px] border bg-white p-7 text-left transition-all duration-500 duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] sm:p-8 ${
                     ok
                       ? 'scale-[1.04] border-[#0071e3]/25 shadow-[0_24px_60px_-14px_rgba(0,113,227,0.32)] hover:scale-[1.07] hover:shadow-[0_30px_70px_-12px_rgba(0,113,227,0.4)]'
                       : 'border-black/[0.04] shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:scale-[1.025]'
@@ -196,8 +199,9 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
                       ok ? 'opacity-80' : 'opacity-0'
                     }`}
                   />
+                  <ScrollEinblenden verschieben={false} className="relative flex gap-5 sm:gap-6">
                   <span
-                    className={`relative text-[48px] leading-none font-bold tracking-[-0.05em] transition-colors duration-500 ${
+                    className={`relative text-[40px] leading-none sm:text-[48px] font-bold tracking-[-0.05em] transition-colors duration-500 ${
                       ok ? 'text-[#0071e3]' : 'text-[#1d1d1f]/15'
                     }`}
                   >
@@ -214,8 +218,9 @@ export function ArbeitsweisePfad({ schritte }: { schritte: Schritt[] }) {
                       ))}
                     </div>
                   </div>
+                  </ScrollEinblenden>
                 </div>
-              </ScrollEinblenden>
+              </div>
             </li>
           )
         })}
