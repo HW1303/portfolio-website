@@ -11,22 +11,27 @@ const inter = Inter({
 })
 
 const beschreibung =
-  'Portfolio von Hauke Werner: Case Studies zu Prozessanalyse, Workflow-Automatisierung und Datenaufbereitung. BWL mit Schwerpunkt Wirtschaftsinformatik, Universität Bayreuth.'
+  'Portfolio von Hauke Werner: Case Studies zu Prozessanalyse, Workflow-Automatisierung und Datenaufbereitung.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.hauke-werner.de'),
-  title: 'Hauke Werner',
+  title: {
+    default: 'Hauke Werner – Prozessanalyse & Automatisierung',
+    // Unterseiten: „Projekttitel – Hauke Werner“
+    template: '%s – Hauke Werner',
+  },
   description: beschreibung,
+  alternates: { canonical: '/' },
   // Vorschau beim Teilen des Links (Bild: app/opengraph-image.png)
   openGraph: {
-    title: 'Hauke Werner – Portfolio',
+    title: 'Hauke Werner – Prozessanalyse & Automatisierung',
     description: beschreibung,
     url: 'https://www.hauke-werner.de',
     siteName: 'Hauke Werner',
     locale: 'de_DE',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Hauke Werner – Portfolio', description: beschreibung },
+  twitter: { card: 'summary_large_image', title: 'Hauke Werner – Prozessanalyse & Automatisierung', description: beschreibung },
 }
 
 export const viewport: Viewport = {

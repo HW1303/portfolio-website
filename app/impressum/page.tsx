@@ -1,8 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { cardStatisch as card, grauVerlauf } from '@/lib/styles'
+
+export const metadata: Metadata = {
+  title: 'Impressum',
+  // Pflichtseite, soll nicht in den Suchergebnissen auftauchen
+  robots: { index: false, follow: true },
+}
 
 export default function ImpressumPage() {
   return (

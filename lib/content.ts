@@ -2,7 +2,7 @@
 // Startseite und alle Design-Entwürfe lesen ihre Inhalte aus dieser Datei.
 
 export const hero = {
-  kicker: 'BWL-Student · Universität Bayreuth · Prozessanalyse & Automatisierung',
+  kicker: 'Universität Bayreuth · Prozessanalyse & Automatisierung',
   titel: 'Hauke Werner',
   untertitel:
     'Abläufe im Unternehmen mit Daten und Automatisierung vereinfachen, gezeigt an eigenen Projekten.',
@@ -15,12 +15,11 @@ export const ueberMichHeading = { title: 'Über mich.', muted: 'Was mich antreib
 
 /** Kurzer Steckbrief unter dem Foto (Zeilen unter dem Namen) */
 export const ueberMichSteckbrief = [
-  'BWL, Schwerpunkt Wirtschaftsinformatik',
-  'Universität Bayreuth',
+  'Student, Universität Bayreuth',
 ]
 
 export const ueberMich = [
-  'Ich studiere BWL mit Schwerpunkt Wirtschaftsinformatik an der Universität Bayreuth.',
+  'Ich studiere an der Universität Bayreuth.',
   'Wichtig ist mir vor allem, was über das Studium hinaus passiert: eigene Projekte, ob allein oder im Team, in denen ich zeige, wie sich Abläufe in Unternehmen wirtschaftlich verbessern lassen.',
   'Mein Schwerpunkt liegt auf Prozessanalyse und Workflow-Automatisierung.',
   'Ich will verstehen, wie Abläufe im Alltag funktionieren, und erkennen, wo Zeit verloren geht oder Fehler entstehen, die am Ende Geld kosten.',

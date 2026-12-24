@@ -39,8 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${project.title} – Hauke Werner`,
+    title: project.title,
     description: project.teaser,
+    alternates: { canonical: `/projekt/${project.slug}` },
   }
 }
 
